@@ -56,7 +56,7 @@ ehyp/
               incrementally (monoidal → symmetric → … → zx).
 tests/        unit/ = plain pytest; integration tests = marimo notebooks
               (tests/theories/, tests/functors/, tests/core/carrier.py, tests/rewrite/).
-docs/         SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/.
+docs/         SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/, figures/ (Typst + CeTZ; build.sh).
 references/   references.bib + notes only; scripts/fetch_references.py fetches texts/clones (gitignored).
 ```
 

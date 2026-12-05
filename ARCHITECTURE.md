@@ -89,7 +89,7 @@ boundaries of §1 should not move.
       _phase.py                  #   ZX phase as an analysis value
     theories/                    # 18 doctrine presentations, one module each (§4.4)
   tests/                         # §8a
-  docs/                          # SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/
+  docs/                          # SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/, figures/ (README figures, Typst + CeTZ)
   references/                    # references.bib, repos.toml, notes per paper/repo
   scripts/                       # setup_lean.sh, check_lean.py, fetch_references.py, gen_bib.py
 ```
