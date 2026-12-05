@@ -5,7 +5,7 @@
 Experimental equality-saturation engine rewriting terms (tree expressions) and [string
 diagrams](https://en.wikipedia.org/wiki/String_diagram) with [discopy](https://github.com/discopy/discopy) on a columnar store that resembles a dataframe.
 
-We call **carrier** the data structure that stores the terms and diagrams, which is a struct-of-arrays (SoA) store that resembles a dataframe, and is based on the theory of [e-hypergraphs](https://arxiv.org/abs/2406.15882) and [enriched union-finds](docs/SEMANTICS_ELEGANT.md).
+We call **carrier** the data structure that stores the terms and diagrams, which is a struct-of-arrays (SoA) store that resembles a dataframe, and is based on the theory of [e-hypergraphs](https://arxiv.org/abs/2406.15882) and [enriched union-finds](docs/SEMANTICS.md#0-definition).
 
 Tree terms (think of LISP's S-expressions) are simply the coarity-1 fragment of that store.
 Expression trees where each operation has more than one output are well represented as string diagrams.
@@ -105,7 +105,7 @@ ehyp/
   theories/   18 doctrine presentations (monoidal … zx), one module each.
 tests/        unit/ = plain pytest; integration tests are marimo notebooks
               (tests/theories/, tests/functors/, tests/core/carrier.py, tests/rewrite/).
-docs/         SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/, figures/.
+docs/         SEMANTICS.md, SETUP.md, figures/.
 references/   bibliography (references.bib) and reading notes only; no third-party texts or clones.
 scripts/      setup_lean.sh, check_lean.py, fetch_references.py, gen_bib.py.
 ```
@@ -146,9 +146,9 @@ python scripts/gen_bib.py                             # regenerate references/re
 
 ## Reading order
 
-1. [`docs/SEMANTICS_ELEGANT.md`](docs/SEMANTICS_ELEGANT.md): the short definition.
-2. [`docs/SEMANTICS.md`](docs/SEMANTICS.md): the long-form spec, with rationale and sources.
-3. [`ARCHITECTURE.md`](ARCHITECTURE.md): how the code is laid out and which invariants it keeps.
+1. [`docs/SEMANTICS.md`](docs/SEMANTICS.md): the spec. §0 is the short definition; §1–§17 are the
+   long form, with rationale and sources.
+2. [`ARCHITECTURE.md`](ARCHITECTURE.md): how the code is laid out and which invariants it keeps.
 
 `CONTEXT.md` names the user-facing objects; `CLAUDE.md` is the operating manual for coding agents.
 

@@ -5,8 +5,8 @@ proofs, an experimental Lean 4 export, and an egglog source emitter. **One backe
 coarity-1 fragment of the carrier; there is no separate term engine.
 
 > **Read first:** `ARCHITECTURE.md` (structure + invariants) and `docs/SEMANTICS.md` (the algebra +
-> algorithms; start with its *Status and known issues* block). `docs/SEMANTICS_ELEGANT.md` is the
-> short definition. This file is the condensed manual; cite a spec `§` for non-trivial work.
+> algorithms; start with its *Status and known issues* block, then §0, the definition). This file is
+> the condensed manual; cite a spec `§` for non-trivial work.
 
 > **Current state:** research code; CI runs `pytest tests/` on Python 3.14. Known gaps: the ⊥ e-box
 > is not shipped; per-leg output merging is unsound for multi-output generators in non-cartesian
@@ -56,7 +56,7 @@ ehyp/
               incrementally (monoidal → symmetric → … → zx).
 tests/        unit/ = plain pytest; integration tests = marimo notebooks
               (tests/theories/, tests/functors/, tests/core/carrier.py, tests/rewrite/).
-docs/         SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/, figures/ (Typst + CeTZ; build.sh).
+docs/         SEMANTICS.md, SETUP.md, figures/ (Typst + CeTZ; build.sh).
 references/   references.bib + notes only; scripts/fetch_references.py fetches texts/clones (gitignored).
 ```
 

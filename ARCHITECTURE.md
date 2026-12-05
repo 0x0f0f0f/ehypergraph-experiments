@@ -1,7 +1,7 @@
 # ARCHITECTURE — the e-hyp engine
 
 This document governs **repo structure, module contracts, and invariants**. The algebra and the
-algorithms live in `docs/SEMANTICS.md` (long form) and `docs/SEMANTICS_ELEGANT.md` (short form); this
+algorithms live in `docs/SEMANTICS.md` (§0 the definition, §1–§17 the long form); this
 file says where things go and what may depend on what, the spec says what they compute. If code and
 this file disagree, fix one of them deliberately; do not leave the drift.
 
@@ -89,7 +89,7 @@ boundaries of §1 should not move.
       _phase.py                  #   ZX phase as an analysis value
     theories/                    # 18 doctrine presentations, one module each (§4.4)
   tests/                         # §8a
-  docs/                          # SEMANTICS_ELEGANT.md, SEMANTICS.md, SETUP.md, spec/, figures/ (README figures, Typst + CeTZ)
+  docs/                          # SEMANTICS.md, SETUP.md, figures/ (README figures, Typst + CeTZ)
   references/                    # references.bib, repos.toml, notes per paper/repo
   scripts/                       # setup_lean.sh, check_lean.py, fetch_references.py, gen_bib.py
 ```

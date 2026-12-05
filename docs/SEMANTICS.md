@@ -9,36 +9,39 @@
 > 1. **Multi-output merging is cartesian.** Merging each output wire separately, together with
 >    hashconsing, gives the store cartesian semantics — unsound for generators with ≥2 outputs in
 >    non-cartesian doctrines (counterexample in a symmetric monoidal category with `b: I→A⊗A`,
->    `m: A⊗A→B`: `(b;m)⊗(b;m)` and `(b⊗b);π;(m⊗m)` get identified). Affected text: §3.5 (*Sufficiency*),
->    §6.2 `(cong-fd)`, §10.1 (WRITE), §10.4.
+>    `m: A⊗A→B`: `(b;m)⊗(b;m)` and `(b⊗b);π;(m⊗m)` get identified). Affected text: §0.3 (I1), §0.6
+>    `rebuild`, §0.8 (WRITE), §0.11 P2–P3, §3.5 (*Sufficiency*), §6.2 `(cong-fd)`, §10.1 (WRITE), §10.4.
 > 2. **"Directed" saturation is not realised.** Union-find labels are group elements, so every edge is
 >    invertible and the relation is symmetric; directedness survives only in proof certificates and
->    destructive mode. Affected text: the thesis below, §2.2, §3.4 (the sign-group bullet and the quote
->    after it), §6.3, §7, §13 step 2.
+>    destructive mode. Affected text: the word "directed" in the opening line of §0, §0.3
+>    (I3), §0.11 P10, the thesis below, §2.2, §3.4 (the sign-group bullet and the quote after it), §6.3, §7,
+>    §13 step 2.
 > 3. **The convexity argument is misapplied.** "Dimension ≤ 2 ⇒ every match is convex" applies a lemma
 >    about inclusions of molecules where it does not hold; the shipped per-rule convexity gate
->    (`core/_convex.py::needs_convex_for_rule`) is a conservative approximation. Affected text: §3.5′,
->    §11 (Axis 2), §15 [C3].
+>    (`core/_convex.py::needs_convex_for_rule`) is a conservative approximation. Affected text: §0.7 guard
+>    2, §0.11 P3, §3.5′, §11 (Axis 2), §15 [C3].
 > 4. **Quantale on the union-find pointer.** Passages that put a quantale on the union-find pointer
 >    contradict the requirement that edge labels be invertible (the shipped `Q_uf` is a group; extraction
 >    quantales live off the union-find). Affected text: §3.2 (`value` row), §3.4 (*Quantale-valued*
 >    instance and the quote after it), §3.5 (*Necessity*, cost/probability bullet), §12.
 > 5. **Completeness, least-fixpoint and order-independence** claims are unproved once guards and
->    canonizers are on. Affected text: §9.3, §10.2, §14.1, §17 (closing paragraph).
+>    canonizers are on. Affected text: §0.4, §0.11 P4–P5, §9.3, §10.2, §14.1, §17 (closing paragraph).
 > 6. **The Lean export is a placeholder.** The live Lean gate checks a placeholder theorem and only
 >    asserts that a boolean verdict comes back, so it passes even when Lean rejects the script; the
->    certificate fold is vacuous because all recorded labels are the identity. Affected text: §7 (the
->    *How the kept proof is CHECKED* box), §14.1.
+>    certificate fold is vacuous because all recorded labels are the identity. Affected text: §0.9
+>    `verify`, §7 (the *How the kept proof is CHECKED* box), §14.1.
 > 7. **Partial doctrine presentations.** Several presentations in `ehyp/theories/` are partial
 >    (see their module docstrings); the doctrine tables in §2 and §4 describe the intended presentations.
+>    Affected text: §0.11 P8.
 > 8. **Box-holes are matched as named constants.** `functors/diagram_carrier.py::_generator_op_sym` keys a
 >    `HoleBox('f', …)` on its name, so a schematic law over an arbitrary box (e.g. naturality) fires only on
->    boxes literally named `f`; wire-holes are true pattern variables. Affected text: §3.2 (`iface`), §5,
->    §6.2 `(rule)`.
+>    boxes literally named `f`; wire-holes are true pattern variables. Affected text: §0.7 (patterns), §3.2
+>    (`iface`), §5, §6.2 `(rule)`.
 
-This is the long-form spec. It draws on the literature and is checked against the code in `ehyp/`: where
-the two disagree, the code is the reference and this document is the thing to fix. Pointers of the form
-`⟶ path` name the code that realises a passage.
+This is the single spec. **§0** is the compact normative definition; **§1–§17** are the long form — the
+rationale, the grounding in the literature, the calculus, and the implementation status. It is checked
+against the code in `ehyp/`: where this document and the code disagree, the code is the reference and this
+document is the thing to fix. Pointers of the form `⟶ path` name the code that realises a passage.
 
 **Epistemic tags.** **[DEF]** a definition we are making; **[VERIFIED]** a theorem in a cited source, read
 and checked; **[GROUNDED]** a design choice directly supported by a cited source; **[CONJECTURE]** believed
@@ -58,6 +61,403 @@ resolved.
 > vertex in its degenerate configuration. Spider-vs-box, colour, phase, leg-order and fusion are all read
 > off the enrichment `E` — there is no hardcoded spider case anywhere in the calculus (§3.5). The columnar
 > incidence-cell store is the **implementation** of this vertex, not a second model._
+
+---
+
+## 0. Definition
+
+_Enriched directed equality saturation, minimally._ This section is the normative definition; §1–§17 are
+its long form. Statements marked **[shipped: …]** name the current specialisation of a generic construct;
+statements marked **[specialized]** are residues not yet generic. "Directed" names a design goal: the
+shipped relation is symmetric (Status issue 2). Each subsection ends with a pointer to its long form.
+
+### 0.1 Doctrine and enrichment
+
+Fix a **doctrine presentation** $\mathfrak{D} = (\Sigma, \mathfrak{S})$: a set $\Sigma$ of generators
+$f : X \to Y$ typed by object **words** $X, Y \in \mathrm{Sort}^*$ (a monoidal signature; in the one-sorted
+case a PROP presentation `[selinger]`, where $f : n \to m$ is shorthand for $f : \bullet^n \to \bullet^m$),
+and structural laws $\mathfrak{S}$ (symmetry, copy/discard, Frobenius, duals, …). Terms are the coarity-1
+fragment ($|Y| = 1$). Diagrams over $\Sigma$ are taken up to the free **strict** monoidal structure:
+interchange, associativity and the units of $;$ and $\otimes$ hold by construction of a diagram and are
+never $\approx$-rules; $\approx$ adds exactly a theory $T$ and the supplied laws $\mathfrak{S}(W)$.
+
+Fix an **enrichment** $E = (G,\, h,\, Q_{\mathrm{uf}},\, \mathrm{add},\, W)$:
+
+|  |  |  |
+| --- | --- | --- |
+| $G$ | a group | orientation / sign / colour on equality edges &nbsp; **[shipped: `Trivial` or $\mathbb{Z}/2$ (`Sign`, XOR) on the union-find's int64 sign column; `Braid` (`BRAIDED`, `RIBBON`) is folded there as its $\mathbb{Z}/2$ crossing-parity abelianization — the faithful free-group word runs only in the standalone `ValuedUF`, which the carrier does not build]** |
+| $Q_{\mathrm{uf}}$ | a group | invertible value label on equality edges &nbsp; **[shipped: `Trivial` in every preset except `ZX_EXPLICIT`/`ZX_ABSORBED`, whose `PhaseGroupSpec(colours=("Z","X"))` builds an abelian `PhaseCodec` ($\mathbb{Q}/2\mathbb{Z}$ encoded in $\mathbb{Z}$ at denominator 720720, additive fold on the union-find's int64 value column); no shipped call site asserts a non-identity $v$, so the channel is $0$ on every edge — spider phases are cell values, §0.5]** |
+| $h$ | $-1$ or $\ge 0$ | truncation: forget witnesses ($-1$) vs record proofs ($\ge 0$) |
+| $\mathrm{add}$ | $\mathsf{T}/\mathsf{F}$ | additive saturation vs destructive normalisation |
+| $W$ | a supply `[fong-spivak]` | which of $\mathfrak{S}$ the doctrine supplies: $(\textsf{symmetric},\ \textsf{comonoid} \in \{\varnothing, \textsf{affine}, \textsf{cartesian}\},\ \textsf{frobenius} \subseteq \Sigma,\ \textsf{duals},\ \textsf{braided},\ \textsf{trace},\ \textsf{involutions},\ \textsf{absorb\_pi\_commute},\ \textsf{colours\_on\_sign})$ |
+
+$W$ derives, with no further input: the **canonizer ladder** $K_W$ (an ordered tuple of absorption passes —
+spider fusion iff $W.\textsf{frobenius} \neq \varnothing$, π-commute iff $W.\textsf{absorb\_pi\_commute}$,
+snake-yank iff $W.\textsf{duals} \wedge \neg W.\textsf{braided}$; under a braid the planar snake is absorbed
+at lowering instead), the per-operator **leg-symmetry group** $G_{\mathrm{wire}}(f) \in \{S_n, 1, Z_n\}$, the
+**hashcons switch** ($\mathsf{off}$ iff $W.\textsf{comonoid} = \textsf{affine}$), and the **tier**
+$\in \{\textsf{SAFE}, \textsf{AMBER}, \textsf{RED}, \textsf{OUT}\}$ as the join of the contributions of $G$
+and each canonizer. No operation below branches on a doctrine name. **[shipped: $G_{\mathrm{wire}} = S_n$
+for the operators of a spider-fusion rung and $1$ for every other operator; the $Z_n$ quotient (`Cyclic`)
+is defined but no canonizer exposes it, so no operator resolves to it; a $B_n$ braided leg
+quotient is aspirational — a braid today rides the edge group $G$, not $G_{\mathrm{wire}}$]** The presets
+as coordinates are tabulated in §4.2.
+
+Long form: §2.0, §2.2, §4, §4.2, §5, §6.1.
+
+### 0.2 Cells and the carrier
+
+Let $\mathcal{I}$ be a countable set of _wire ids_ and $\mathcal{V}$ a set of _values_ with a distinguished
+$\bot$ (value-id $0$). In the shipped store $\bot$ means only "no value"; the ⊥ **e-box** of `[e-hyp]` (a
+tagged row with consistency classes) is reserved and **not shipped** (§3.5).
+
+**Definition (Cell).** A **cell** at grade $\ell$ is $c = f(a_1, \dots, a_n;\ b_1, \dots, b_m)[v]$ with
+$f : X \to Y$ in $\Sigma$, $n = |X|$, $m = |Y|$, input boundary $\partial^- c = \vec{a} \in \mathcal{I}^n$,
+output boundary $\partial^+ c = \vec{b} \in \mathcal{I}^m$, and value $v(c) \in \mathcal{V}$ (default
+$\bot$). Grades stratify one store: $\ell = 1$ boxes over wires, $\ell = 2$ rules (over the boundary wires
+of their two lowered sides, §0.8), $\ell = 3$ theories over rules. A classical e-node is the $\ell = 1$,
+$m = 1$, $v = \bot$ case.
+
+**Definition (Carrier).** A **carrier** is a triple $\mathcal{C} = (U, S, H)$ (the long form writes the
+store as `G`; here $G$ is the sign group) where
+
+- $U$ is a $(G \times Q_{\mathrm{uf}})$-**labelled union-find** over $\mathcal{I}$ `[zucker; zucker-2026-lifting-egraphs]`: besides $\operatorname{find}$ it maintains a root-relative label $\lambda : \mathcal{I} \to G \times Q_{\mathrm{uf}}$, giving $\operatorname{canon} : \mathcal{I} \to \mathcal{I} \times G \times Q_{\mathrm{uf}}$, $\operatorname{canon}(a) = (\operatorname{find}(a), \lambda(a))$;
+- $S$ is the _cell store_: one row per cell, sharded by $(\ell, n, m, f)$;
+- $H$ is the _hashcons_: canonical cells $\rightharpoonup$ cell ids.
+
+Notation ($g, g'$ range over $G \times Q_{\mathrm{uf}}$, written multiplicatively with identity $1$; the shipped groups are additive):
+
+|                     |                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| enriched relation   | $a \approx_g b \iff \operatorname{find}(a) = \operatorname{find}(b)\ \wedge\ \lambda(a)\,\lambda(b)^{-1} = g$ — the store-level reading of the witnessed judgement $p : a \approx[\sigma,v]\, b$ with $g = (\sigma, v)$ (below) |
+| equality            | $a \equiv b \iff a \approx_1 b$ &nbsp; (identity label; $\operatorname{find}$ alone does **not** decide equality)            |
+| leg canonicalization| $\vec{a}{\downarrow_f} \;=\; [\operatorname{canon}(a_1), \dots, \operatorname{canon}(a_n)]$ quotiented by $G_{\mathrm{wire}}(f)$ (multiset-sort for $S_n$, identity for $1$, cyclic-min for $Z_n$) |
+| signature           | $\operatorname{sig}(c) = \bigl(f,\ m,\ \partial^-c{\downarrow_f},\ v(c)\bigr)$ &nbsp; (when hashcons is off, also $c$'s own id — suspending congruence) |
+| cell congruence     | $c_1 \simeq c_2 \iff \operatorname{sig}(c_1) = \operatorname{sig}(c_2)$                                                       |
+| liveness            | cells are append-only; congruence duplicates are marked **dead** (invisible to matching and extraction), never removed        |
+| program/datum       | cells lowered from rule patterns are **program**; the rest are **datum**; matching scans datum only                           |
+
+**Equality carries a witness.** The calculus states equality as a judgement $p : a \approx[\sigma,v]\, b$
+(§5, §6.2): a witness $p$ — a Hom-cell — graded by a single element $(\sigma, v) \in G \times Q_{\mathrm{uf}}$.
+$a \approx_g b$ is that judgement with the witness forgotten: it holds in $\mathcal{C}$ exactly when a witness
+with grading $g$ is derivable from the asserted edges by $(\mathrm{trans})$ and $(\mathrm{inv})$. At $h = -1$
+only the relation is kept; at $h \ge 0$ the proof forest keeps $p$ (§0.9). Cost and scheduling masks are
+**not** $v$: they are a non-invertible overlay on cell rows (§0.10, §12).
+
+Each e-class carries a $(G \times Q_{\mathrm{uf}})$-torsor of labels: any two members have a well-defined
+relative label, so one relation $\approx_g$ simultaneously encodes equality ($g = 1$) and a Hadamard/colour
+twist ($\sigma \neq 1$). Reading of the coordinates: $\sigma \in G$ is colour/crossing-parity (a Hadamard is a
+$\sigma$-nontrivial edge), $v \in Q_{\mathrm{uf}}$ is an invertible value label. Spider phases are **cell
+values** $v(c)$ (§0.5), not edge labels: where the long form says a phase "rides $v$" (§3.5), the shipped
+realisation is the vertex's own value, keyed in the hashcons, while the union-find's $v$ channel stays $0$.
+A rule firing always asserts the identity label.
+
+**The one-object reading (wire ≡ spider = UF vertex).** Every generator is a vertex — an e-class of its
+ordered leg-darts; the cell row *is* that vertex ($\text{vertex} + \text{rank} \cong \text{row}$); a wire is
+a degree-2 vertex; a value-free $(1,1)$ generator in $W.\textsf{frobenius}$ *is* a wire (lowered as a bare
+$\approx_\sigma$ edge, no cell); an opaque box is the degenerate configuration ($G_{\mathrm{wire}} = 1$, not
+fused). Fusion is semantically vertex union — realised by $K_W$ as node-merge (§0.6); never as a union of
+legs-as-wires, which erases phase and wire multiplicity and is unsound.
+
+Long form: §2.0, §3.2, §3.4–§3.5, §5, §6.2.
+
+### 0.3 Invariants
+
+**(I1) Congruence invariant.** $\simeq$ implies leg-wise output equality:
+$$c_1 \simeq c_2 \;\Longrightarrow\; \partial^+ c_1[j] \equiv \partial^+ c_2[j] \quad \forall j \le m,$$
+witnessed, when $G_{\mathrm{wire}}$ reorders, by the input pairing $\textsf{leg\_perm}$ that aligned the two
+signatures. Per-leg output merging for $m \ge 2$ is sound only in cartesian doctrines (Status issue 1).
+**[specialized: output legs are paired positionally; output-leg symmetry of fused spiders is closed by a
+separate cocommutative boundary check at the verdict layer, not inside (I1)]**
+
+**(I2) Hashcons invariant.** $H$ is injective on live canonical cells; the key of a grade-1 cell is
+$(f, n, m,\ 2{\cdot}\operatorname{find} + \sigma$ per leg of $\partial^-$ **and** $\partial^+,\ v(c))$ —
+σ-aware, so $f(x)$ and $f(H \cdot x)$ never collapse (a leg's union-find $v$ is not in the key; it is $0$ on
+every shipped edge). $H$ hashconses **rows**; the functional dependency $(f, \partial^-) \Rightarrow
+\partial^+$ is (I1)'s job, restored by `rebuild`, not `add`'s.
+
+**(I3) Label coherence.** Every asserted relation is an edge labelled in $G \times Q_{\mathrm{uf}}$;
+$\operatorname{canon}$ composes labels root-ward, path compression re-bases them; hence $\approx$ is a
+$(G\times Q_{\mathrm{uf}})$-groupoid: $a \approx_g b \wedge b \approx_{g'} c \Rightarrow a \approx_{gg'} c$,
+and $a \approx_g b \Rightarrow b \approx_{g^{-1}} a$ — a symmetric relation, so directedness is not realised
+in it (Status issue 2). **[specialized: asserting $a \approx_g b$ on an already-merged pair is a silent
+no-op — a conflicting label is not detected at union time; soundness rests on $\equiv$ demanding the identity
+label and on the matcher's label guards]**
+
+**(I4) Absorption invariant.** The store is a mutual fixpoint of $K_W$ and `rebuild`: no canonizer pass and
+no congruence pass makes progress. The laws in $\mathfrak{S}$ supplied by $W$ hold *by construction* of this
+fixpoint (they are never fired as rules); the laws not supplied remain ordinary rewrite rules.
+
+Operations may break (I1)–(I4) transiently; `rebuild` and the ladder restore them.
+
+Long form: §3.5, §6.2 `(cong-fd)`, §10.1, §10.4.
+
+### 0.4 Denotation
+
+A **representation** of a $\Sigma$-diagram $d : X \to Y$ in $\mathcal{C}$ is a homomorphism $\varphi$: wires
+of $d$ to $\mathcal{I}$, boxes of $d$ to live datum cells, preserving op and value, legs pairwise up to
+$\equiv$ and up to $G_{\mathrm{wire}}$, boundary landing in the given classes.
+$T(\vec a; \vec b) = \{\, d \mid \exists \varphi \text{ with boundary } (\vec a; \vec b)\,\}$. On the
+coarity-1 fragment this unfolds to the classical least fixed point
+$$T(f(\vec a; b)) = \{ f(t_1, \dots, t_n) \mid t_i \in T(a_i) \}, \qquad T(a) = \bigcup\,\{\, T(c) \mid c \text{ live}, \ \partial^+c = [b],\ b \equiv a \,\}.$$
+$T$ is closed under the structural congruence generated by $\mathfrak{S}(W)$: fused, yanked, and absorbed
+forms represent the same diagrams. Non-boundary wires are monogamous (one producer, one consumer) except
+across $W.\textsf{frobenius}$ vertices `[bonchi-i; bonchi-ii]`. That the represented sets are exactly what
+$\mathfrak{S}(W) \cup T$ proves is unproved once guards and canonizers are on (Status issue 5), and for
+multi-output generators the representation is cartesian (Status issue 1).
+
+Long form: §3.5, §9.3, §10.2.
+
+### 0.5 Cell values
+
+$v(c)$ is an interned analysis datum (e.g. a phase $\alpha \in \mathbb{Q}/2\mathbb{Z}$ on a spider
+$Z(n,m,\alpha)$). It is part of $\operatorname{sig}$ and of $H$'s key — distinct-value cells are distinct
+classes — and fusion composes it ($\alpha + \beta$), unlike a classical e-class analysis, which joins in a
+semilattice and never separates classes. The classical analysis is recovered as a read-only overlay; the cost
+quantale of extraction is likewise an overlay and **never** rides the union-find (a quantale has no inverses;
+$Q_{\mathrm{uf}}$ on the pointer must be a group). **[shipped: $v(c)$ is a value-id into the store's value
+table (`SoAStore.intern_value`; id $0$ = $\bot$), appended as a trailing slot to the grade-1 hashcons key, so
+`Z(¼)` and `Z(½)` on one boundary are distinct rows; this is where spider phases live in every shipped
+preset]**
+
+Long form: §3.5, §12.
+
+### 0.6 Algorithms
+
+**`canon`$(a)$** — walk parent pointers to the root, composing $(\sigma, v)$ along the way; path-compress,
+re-basing each traversed label to the root. Returns $(r, \sigma, v)$ with $a \approx_{(\sigma,v)} r$. With
+trivial enrichment the label columns are constant and this reduces to plain `find` (amortised
+inverse-Ackermann).
+
+**`assert_eq`$(a, b, g)$** — assert $a \approx_g b$
+
+1. $(r_a, g_a) \leftarrow \operatorname{canon}(a)$; $(r_b, g_b) \leftarrow \operatorname{canon}(b)$
+2. if $r_a = r_b$: return _(no-op; see the (I3) mark)_
+3. link the smaller root under the larger; store on the new edge the unique label making root-relative labels consistent: $g_{\text{edge}} = g_a^{-1}\, g\, g_b$ oriented by which root sank _(union by size)_
+
+**`add`$(c)$** — intern a cell; returns its id
+
+1. $c \leftarrow$ key of $c$ under (I2) (canonicalise both boundaries, σ-aware)
+2. if $c \in H$: return $H(c)$
+3. append a row to $S[\ell, n, m, f]$; $H[c] \leftarrow$ its id; return it
+
+Fresh output wires, when the caller has none (a rule RHS introducing intermediates), are minted from
+$U.\textsf{fresh}$ **before** `add` — the tgd/existential case `[suciu; lyon-chase]`.
+
+**`merge`$(a, b, g)$** $=$ `assert_eq`$(a, b, g)$; seed the rebuild worklist with every cell whose
+$\partial^-$ meets the merged class (the use-list, egg's `parents`).
+
+**`rebuild`$()$** — restore (I1)–(I2), seminaive `[suciu]`
+
+1. while the worklist is non-empty, per grade (low to high):
+   1. bucket the drained cells by $\operatorname{sig}$ (batched $\operatorname{canon}$ per shard)
+   2. for each bucket $\{c_1, c_2, \dots\}$ with $\ge 2$ live members, for each $c_i$ ($i > 1$):
+      - $\textsf{leg\_perm} \leftarrow$ the input pairing $c_1 \sim c_i$ under $G_{\mathrm{wire}}(f)$
+      - for $j \le m$: if $\partial^+c_1[j] \not\equiv \partial^+c_i[j]$: `merge`$(\partial^+c_1[j], \partial^+c_i[j], 1)$, recording a $\textsf{CONGRUENCE}$ edge with $\textsf{leg\_perm}$ when $h \ge 0$ (per-leg merging for $m \ge 2$: Status issue 1)
+      - mark $c_i$ dead (keep one live datum representative; program cells and grade $\ge 2$ cells are never killed)
+   3. propagate merges up-grade through use-lists
+
+**`canonize`$()$** — run $K_W$'s rungs in order, each in place and additively (absorbed cells stay live for
+congruence), iterating the whole ladder until a monotone state key (#cells, #non-root wires) stabilises. The
+main rung, **spider fusion** (present iff $W.\textsf{frobenius} \neq \varnothing$):
+
+1. index live cells of the fusable ops; form connected components along internal wires ($\partial^+$ of one meeting $\partial^-$ of another, same op, $\sigma$-compatibly)
+2. for each component of $\ge 2$ cells: `add` ONE fused cell — external legs as boundary, cell values composed ($\alpha + \beta$) — never unioning boundary wires
+3. same-colour self-loops drop (scalar-free); a cross-colour ($\sigma$-twisted) self-loop is **kept** (it is Hopf/antipode data); a value-free $(1,1)$ fusable cell is spliced to a bare wire: `assert_eq`$(\partial^-, \partial^+, 1)$
+
+`canonize` and `rebuild` interleave to their mutual fixpoint (a congruence merge can connect two fusable
+regions and vice versa); both are monotone in the state key, hence terminating.
+
+Long form: §3.4–§3.5, §10.1, §10.4.
+
+### 0.7 E-matching
+
+A **pattern** is a rule LHS: grade-1 program cells over pattern-variable wires (the wires shared between the
+rule's two sides — the DPOI interface $K$ `[bonchi-ii]`, §0.8). Wire-holes are true pattern variables;
+box-holes are matched as named constants (Status issue 8). A **match** is a binding
+$\mu : \text{pattern wires} \to \mathcal{I}$ such that every pattern cell has a live datum cell with the same
+op, legs joined pairwise on $\operatorname{canon}$ roots, quotiented by $G_{\mathrm{wire}}$. Equivalently,
+relationally `[zhang-2022-relational-e-matching]`: each shard is a relation
+$R_{f}^{n,m} \subseteq \mathcal{I}^{n+m} \times \mathcal{V}$ and a pattern is a conjunctive query over the
+$R_f$, joined on shared variables — evaluated bottom-up with backtracking, or by a worst-case-optimal join.
+
+Three guards filter the raw homomorphisms; each reads only $E$:
+
+1. **label soundness** — the redex's relative $\sigma$-signature between its boundary wires must equal the pattern's (a colour-blind join must not fire a cross-colour rule on a monochrome redex), and value variables must bind (an unbindable phase is a sound under-fire);
+2. **convexity** — the matched redex must be a convex (path-induced) sub-diagram: contract it and test acyclicity, $O(V{+}E)$. **[shipped: a conservative per-rule gate (`core/_convex.py::needs_convex_for_rule`) runs the test for every rule at $\textsf{RED}/\textsf{OUT}$, for $\textsf{AMBER}$ rules whose LHS is not strongly connected `[bonchi-ii]`, and never at $\textsf{SAFE}$; no dimension bound makes the test unnecessary (Status issue 3)]** **[specialized: the set tested is not the matched cells — `_ematch.py` takes every grade-1 cell with an output in the canon class of a matched root wire, so it includes other producers of those classes and omits the redex's interior cells]**
+3. **variadic ops** — a fusable spider is matched at every arity through a per-port (tall) view of its shard. **[specialized]**
+
+E-matching is NP-hard in the pattern (repeated variables), and matching modulo a Frobenius supply is
+sub-hypergraph isomorphism, NP-hard in general `[bonchi-ii]`.
+
+Long form: §3.5′, §6.3, §11.
+
+### 0.8 Equality saturation
+
+A rewrite rule is a DPOI span $r : L \xleftarrow{\ l\ } K \xrightarrow{\ r\ } R$ (§5, §6.3). The interface
+$K$ is the set of holes the two sides share; $r$ is **left-linear** iff $l$ is mono (the pushout complement is
+then unique `[bonchi-iii; baldan-left-linear]`); holes of $R$ outside $K$ are the existential/tgd case
+(fresh RHS wires, $\operatorname{Vars}(R) \not\subseteq \operatorname{Vars}(L)$); the equal-boundary rule
+$L \leadsto R$ is the special case $K = \partial L = \partial R$; an e-class merge is a left-linear rule fired
+at a non-injective match `[baldan-left-linear]`. An equation $L \cong R$ is a span together with its converse.
+**[shipped: the syntax `Rule` (`ehyp/rewrite/__init__.py`) exposes `interface` ($K$ = the hole names both
+sides share), `fresh_holes` ($R \setminus K$) and `is_left_linear`; its constructor enforces
+$\operatorname{vars}(R) \subseteq \operatorname{vars}(L)$ on the input holes of a term-fragment rule and
+$K = \partial L = \partial R$ (equal `dom`/`cod`) on a string-diagram rule. `lower_rule`
+(`functors/diagram_carrier.py`) stores a rule as ONE grade-2 cell, op `("rule", name, equiv)`, with `src` =
+the output-wire frame of the lowered $L$ and `tgt` = that of the lowered $R$. $K$ is not a stored object: it
+is the set of wires the two sides share through one lowering wire environment (by hole name on term rules, by
+position otherwise). A rule with an empty codomain is skipped. A theory is ONE grade-3 cell, op
+`("theory_set", name)`, `src` = ∅, `tgt` = its rule gids; the grade-1 pattern cells are marked program.]**
+A theory $T$ is thus a grade-3 cell whose $\partial^+$ lists its rules — the store is **homoiconic**:
+program, datum, and proof are one store, distinguished by grade, and a theory can be saturated as data
+(meta-saturation `[guiraud; coherent-tietze]`; not built, §13 step 3).
+
+**`saturate`$(d, T, E, \textsf{fuel})$**
+
+1. $\mathcal{C} \leftarrow \varnothing$; lower $d$ (datum) and $T$ (program); $H$'s switch $\leftarrow W$
+2. `canonize`$()$; `rebuild`$()$ _(a law absorbed by $K_W$ or closed by congruence alone is proved **silently**, zero firings)_
+3. repeat until no merge, goal, or fuel:
+   1. _(READ, on the round-start store)_ $\mathcal{M} \leftarrow \{ (r, \mu) \mid r \in T,\ \textsf{mask}(r),\ \mu \in \textsf{ematch}(\mathcal{C}, L_r) \text{ passing the guards} \}$
+   2. _(WRITE)_ for $(r, \mu) \in \mathcal{M}$:
+      - instantiate $\mu(R_r)$: mint fresh wires for RHS-only intermediates (the holes of $R_r$ outside $K$), `add` its cells
+      - for each boundary leg $j$: if $\partial^+\mu(L_r)[j] \not\equiv \partial^+\mu(R_r)[j]$: `merge`$(\cdot, \cdot, 1)$ — a firing asserts the **identity** relation; colour and phase live in the endpoints' canon and in cell values, not on the rewrite edge — recording an $\textsf{APPLY}(r, \mu)$ edge when $h \ge 0$. This union of the two sides' output classes is the shipped additive join $+$; it keeps alternatives apart only on the cartesian / coarity-1 fragment (Status issue 1; the ⊥ e-box that would keep them apart is reserved, §3.5)
+   3. `canonize`$()$; `rebuild`$()$
+4. return $\mathcal{C}$
+
+$\textsf{mask} : T \to \{0,1\}$ selects which rules fire this round; scheduling policies (backoff, learned,
+Foresight-style `[foresight]`) are mask reweightings, not loop control. The goal predicate makes the loop a
+prover: stop the moment $a \equiv b$ holds — termination on divergent (associativity/AC) theories without
+saturating them.
+
+**Destructive mode** ($\mathrm{add} = \mathsf{F}$): the same READ, but each firing *replaces* — the redex
+cells are marked dead and the store stays monogamous, a single current term per class; the canonizers run
+their destructive form. This is Knuth–Bendix-style reduction `[schifferer-2026-augmenting-knuth-bendix]`; it
+trades P5 (order independence) for a normal form.
+
+Long form: §5, §6.3, §6.5, §10.1–§10.2, §12, §14.1.
+
+### 0.9 Proof certificates
+
+When $h \ge 0$, every merge records an edge in a **proof forest** (no path compression — the tree is the
+proof): $\textsf{APPLY}(a, b, g, r, \mu)$ for a firing, $\textsf{CONGRUENCE}(a, b, c_1, c_2, \textsf{leg\_perm})$
+for an (I1) merge, $\textsf{DEFINITION}$ for a canonizer absorption. $\textsf{explain}(a, b)$ extracts from
+the forest a **certificate**: a finite DAG over the five live opcodes $\{\textsf{REFL}, \textsf{TRANS},
+\textsf{APPLY}, \textsf{CONGRUENCE}, \textsf{DEFINITION}\}$, each node carrying its label
+$g \in G \times Q_{\mathrm{uf}}$ ($\textsf{INJECTIVE}$, $\textsf{ABSURD}$, $\textsf{CASES}$ are reserved
+opcodes and are rejected by `verify`).
+
+**`verify`$(\pi, a \approx_g b)$** — store-free: fold the labels along the DAG, composing in
+$G \times Q_{\mathrm{uf}}$ ($\textsf{TRANS}$ composes, symmetry inverts, $\textsf{CONGRUENCE}$ recurses into
+its children pairing legs by the recorded $\textsf{leg\_perm}$); accept iff the folded label equals $g$ and
+every leaf is well-formed. **This fold is vacuous while all recorded labels are the identity** — every shipped
+recording site (firings, congruence, canonizer absorptions) stores $(0, 0)$, so in practice `verify` checks
+the chaining of endpoints and the well-formedness of leaves, not labels; the Lean gate is a placeholder
+(Status issue 6). A certificate re-checks with no access to the carrier that produced it
+`[wang-completeness]` — the same group fold as `canon`, on a different carrier. Independently, each
+$\textsf{CONGRUENCE}$ leaf is *re-derivable* against a store: equal op, equal value (a cocommutative witness
+with $v_1 \neq v_2$ is rejected), canon-equal inputs under $G_{\mathrm{wire}}$ — verification never trusts
+the verdict that produced the proof. $\textsf{DEFINITION}$ leaves from a canonizer are expandable into
+explicit sub-proofs by inverting the absorption (opaquify the structural generators, re-prove under the
+relevant sub-theory); non-convergence of the expansion falls back to the label fold. **[specialized:
+expansion completeness is a policy, not a theorem]**
+
+Truncation: at $h = -1$ the forest is simply not allocated; parallel witnesses collapse ($\pi + \pi = \pi$)
+and the engine is classical eqsat. At $h \ge 0$ witnesses are kept distinct — proof-relevant congruence
+closure. One dial, nothing else changes `[ttt; coherent-tietze; e-hyp]`.
+
+Long form: §6.2, §7, §10.6, §14.1.
+
+### 0.10 Extraction
+
+Given $k : \Sigma \to \mathbb{R}_{\ge 0}$, extraction is the classical Bellman fixpoint over live datum cells
+— $c[a] \leftarrow \min\,(k(f) + \sum_i c[\operatorname{find}(a_i)])$ over cells with an output in $a$'s class
+— followed by unfolding $\textsf{best}$ into a diagram: a fused vertex re-emits one generator, its legs
+ordered by $G_{\mathrm{wire}}$ (multiset legs re-sorted, exact legs in row order), colour read off $\sigma$,
+value off $v(c)$. **[specialized: the shipped unfolding is partial — the term-path extractor emits row-order
+legs and op-symbol boxes; uniform σ/v re-emission is the definition, not yet the code]** The round-trip law
+$\textsf{extract}(\textsf{lower}(d)) \cong d$ (up to $\mathfrak{S}(W)$) is the stated conformance contract of
+the two boundary functors. **[specialized: the shipped round-trip test is shape-level, not a full isomorphism
+check]**
+
+Generalisations by re-choosing the overlay quantale: tropical $(\min, +)$ is the above; $([0,1], \times)$
+under $-\log$ gives differentiable extraction `[smoothe]`; $\{0,1\}$ on **rule** cells is the READ mask
+(scheduling and extraction are one `value` overlay, read on different cells). DAG cost and non-local
+objectives are NP-hard as classically. Pointed at *proof* cells instead of datum cells, the same fixpoint
+extracts the minimal certificate.
+
+Long form: §12, §14.1.
+
+### 0.11 Properties
+
+**P1 (Compactness).** $|T(\vec a; \vec b)|$ can be exponential in $|\mathcal{C}|$, infinite with cycles.
+Absorption compounds this: one fused vertex represents every association/permutation of its fusion tree.
+
+**P2 (Congruence closure modulo the doctrine).** A carrier satisfying (I1)–(I4) represents exactly the closure
+of the performed merges under congruence **and** under $\mathfrak{S}(W)$: the supplied structural laws hold
+by construction (silently), the rest by saturation. Setting $W = \varnothing$ recovers plain congruence
+closure. For multi-output generators in non-cartesian doctrines the closure is cartesian (Status issue 1).
+
+**P3 (Soundness).** If $a \approx_g b$ after `saturate` — a witness $p : a \approx[\sigma,v]\, b$ with
+$g = (\sigma, v)$ is derivable — then $\mathfrak{S}(W) \cup T \vdash t_1 = g \cdot t_2$ for all
+$t_1 \in T(a)$, $t_2 \in T(b)$ — equational logic of the doctrine, enriched: the label is part of the judgment
+($g$-twisted equality). When $h \ge 0$ the certificate is the derivation, machine-checkable store-free.
+Topological soundness of matches rests on the convexity guard (§0.7 guard 2), not on a dimension bound; the
+columnar reading is faithful on the dimension-wise acyclic (Steiner) tiers `[hk-book]`. Soundness is
+established only on the cartesian / coarity-1 fragment with trivial enrichment (Status issues 1, 3).
+
+**P4 (Completeness at saturation).** If `saturate` reaches a fixpoint on a $\textsf{SAFE}/\textsf{AMBER}$
+doctrine, $\equiv$ decides $\mathfrak{S}(W) \cup T \vdash t_1 = t_2$ on the represented terms — the carrier is
+the free model / the chase / a left Kan extension `[suciu; lyon-chase]`. At $\textsf{RED}$ (Frobenius/ZX)
+completeness is budget-conditional; at $\textsf{OUT}$ (braided) saturation diverges and no completeness is
+claimed. Unproved once guards and canonizers are on (Status issue 5). **[specialized: cocommutative-output
+closure at the verdict layer, cf. (I1)]**
+
+**P5 (Order independence).** Additive mode only: WRITE never deletes, the match set is snapshotted per round,
+and the least fixpoint is order-independent `[suciu]`. Destructive mode surrenders this by design. Unproved
+once guards and canonizers are on (Status issue 5).
+
+**P6 (Non-termination).** Saturation need not terminate (AC alone suffices). Guards: fuel; the goal predicate
+(a prover halts the moment the goal is congruent); weak term acyclicity of the tgd rules implies polynomially
+many rounds `[suciu]`. The archetypal divergence $\mathrm{id} \to \sigma;\sigma^{-1}$ is the $\textsf{OUT}$
+tier.
+
+**P7 (Deferred rebuilding).** Merges batch; congruence is restored seminaively per round through per-grade
+worklists and use-lists, as in egg's deferred rebuilding.
+
+**P8 (Complexity = the doctrine ladder).** The tier is the join of the enrichment's contributions, never a
+doctrine name (several shipped presentations are partial — Status issue 7):
+
+| tier | doctrines | equality decided by | hardness |
+| --- | --- | --- | --- |
+| $\textsf{SAFE}$ | cartesian, markov, monoidal | congruence closure / exchange | PTIME |
+| $\textsf{AMBER}$ | symmetric, compact, pivotal, traced | convex DPOI match | PTIME (left-connected); NP-hard general |
+| $\textsf{RED}$ | Frobenius, ZX (drop monogamy) | sub-hypergraph iso + phase | NP-hard match `[bonchi-ii]` |
+| $\textsf{OUT}$ | braided, ribbon ($\sigma^2 \neq 1$) | 3-d isotopy | unknot-hard; diverges `[delpeuch-vicary]` |
+
+Termination of saturation is R.E.-complete in general `[suciu]`.
+
+**P9 (Degeneration).** With $E$ trivial ($G = Q_{\mathrm{uf}} = 1$, $h = -1$, $\mathrm{add} = \mathsf{T}$,
+$W \supseteq \textsf{cartesian comonoid}$) every construct above collapses to the classical definition:
+$\approx_1$ is $\equiv$, $\operatorname{sig}$ is $(f, \operatorname{find}(\vec a))$, `canon` is `find`, the
+label columns are constant and the folds are identities — the carrier reduces to the classical e-graph, and
+classical eqsat is the coarity-1 point of this definition.
+
+**P10 (Truncation).** $h$ is propositional truncation of the witness type: $h = -1$ forgets how (classical
+eqsat), $h \ge 0$ keeps the witness cell (proof-producing rewriting); the two engines are one calculus at two
+truncation levels `[ttt; coherent-tietze]`. The kept witness is oriented only in the certificate and in
+destructive mode, not in the relation (Status issue 2).
+
+**P11 (Homoiconicity).** Rules are grade-2 cells, theories grade-3 cells, proofs forest edges over the same
+ids: one store is program, datum, and proof; `apply` is homoiconic-in, homoiconic-out, and a theory is itself
+saturable data.
+
+**P12 (One object).** Wire ≡ spider = UF vertex: boxes, spiders, and wires are one enriched object configured
+by $E$ — colour on $\sigma$, phase on the cell value $v(c)$, leg-order by $G_{\mathrm{wire}}$, mergeability
+from $W$ — with no hardcoded case; the columnar row and the fused node-merge are storage realisations of the
+vertex and its union, interchangeable without effect on P2–P4.
+
+Long form: §4, §4.1, §7, §9, §10.2, §14.1, §15.
 
 ---
 
@@ -98,7 +498,8 @@ _enrichment_ of the equality relation:
   hom-type `Hom_A(a,b)` takes `a : Aᵒᵖ` (contravariant source) and `b : A` (covariant target).
 - **Value** the equality in a group `Q_uf` (a phase, a signed weight) and the label rides each edge,
   `⊗`-accumulated by `canon`. (Cost/probability/mask are NOT groups — they ride a separate extraction
-  overlay, §12, not the invertible UF fold.)
+  overlay, §12, not the invertible UF fold.) Shipped: no call site asserts a non-zero `v`, so every
+  edge's `v` is 0; spider phases are cell values `v(c)` (§0.5).
 - Choose whether the loop is **additive** (`add=T`, keep all equivalents — eqsat) or **destructive**
   (`add=F`, one Noetherian normal form — directed rewriting). This is the coordinate that carves the four
   quadrants Q1–Q4, orthogonal to sign.
@@ -113,6 +514,47 @@ So: **one carrier** (a graded directed complex, stored columnarly), **one genera
 **one dynamic** (lfp saturation), and a **five-coordinate enrichment** `E=(G,h,Q_uf,add,W)` that is the whole
 knob-space (§2.0). The rest of this document builds that precisely, grounds each piece, gives pseudocode,
 and sketches the conjectures.
+
+### 1.1 What each side lacks, and the nearest predecessors
+
+The two traditions meet two concrete toolchains, and each lacks what the other has.
+
+**String-diagram tooling lacks a dynamics.** discopy `[defelice-2020-discopy]` — the syntax surface of this
+project — makes diagrams of the free monoidal category on a signature first-class values: it builds and draws
+them and checks equality up to the strict monoidal laws (§5). It has no engine: a theory (the ZX rules, the
+Frobenius laws) is inert data, and nothing closes a diagram under it, witnesses an equality, extracts a normal
+form or prices one. The rewriting tools that exist — chyp `[chyp]`, homotopy.io, Globular — are destructive
+and interactive: each rewrite is picked by hand, and a bad early choice is undone only by backtracking.
+Category-theoretic rewriting frameworks such as `[brown-2021-computational-category-theoretic-rewriting]` sit
+on the same side of the fence.
+
+**Equality saturation lacks four things the categorical setting supplies.** egg `[willsey-2021-egg]` defeats
+the phase-ordering problem of destructive rewriting — no rewrite is committed before it is known to pay — and
+egglog `[zhang-2023-egglog]` generalises it to Datalog with equality; Metatheory.jl
+`[cheli-2021-metatheory-jl]` is a term-level predecessor of this engine. All of them miss:
+
+1. **Algebraic absorption.** Rules match syntactically, so associativity–commutativity, units and absorption
+   fire as rules and blow the e-graph up (`2ⁿ−1` e-classes for an `n`-ary AC operator
+   `[delmas-2026-semi-persistent-egraph]`). Here the law is absorbed into the canonical form instead: a
+   spider's legs are a multiset by construction, with no firings `[zucker]` (§3.5; the ladder `K_W`, §0.1).
+2. **Coarity > 1.** An e-class has one output; egg is a calculus of coarity-1 terms, and a spider, a tensor or
+   a quantum gate has no faithful term encoding. The e-hypergraph `[e-hyp]` fixes the data; this carrier also
+   makes the many-legged generator one union-find vertex (§3.5). Its multi-output merging is sound only on the
+   cartesian fragment (Status issue 1).
+3. **Two-dimensional matching.** The monoidal case needs a convex sub-diagram match, not a tree match.
+   Relational e-matching and worst-case-optimal joins `[zhang-2022-relational-e-matching; wang-2023-free-join]`
+   are the right tool, but the eqsat literature applies them to terms (§3.5′, §11).
+4. **Doctrines and formal proof.** No standard e-graph tool can be told "these generators form a compact
+   closed category, so yanking is sound". egg's `explain` `[flatt-2022-small-proofs-congruence]` produces a
+   proof but does not export it to a proof assistant; the aim here is certificates checkable in Lean/mathlib
+   `[mathlib4; rossel-2026-pen-paper-eqsat-lean]` over an explicit set of proof primitives
+   `[zakhour-2026-proof-primitives]` (§7, §14.1; the Lean gate is a placeholder — Status issue 6).
+
+The bridge between the two sides is that a rewrite is a DPO step and an e-class merge is a pushout:
+equivalence hypergraphs `[e-hyp]` make the e-graph's `+` a ⊥-labelled hyperedge rewritten by DPOI, and EGGs
+form an M-adhesive category `[eggs-adhesive]`, so the DPO toolbox of `[baldan-left-linear]` applies there
+(transfer to this carrier is not proved, §6.3). This document asks for the smallest carrier on which both
+engines are one engine (§3).
 
 ---
 
@@ -139,7 +581,7 @@ coordinate's own `.tier`. This is the one table §4 / §10.4 / §14 point back t
 |---|---|---|---|---|---|
 | variance / sign | `G` (`G_edge`) | `TRIVIAL → Z2(=Sign) → BRAID` | `enrichment.G : Group` (`_valuegroup.Sign/Trivial/Braid`) | symmetric `=` vs directed `≲` (orientation on each UF edge; intended — labels are invertible, so the shipped relation is symmetric, Status issue 2) | SAFE→OUT |
 | truncation | `h` | `−1 (prop) → 0,1,… (proof-relevant)` | `enrichment.h : int` | eqsat (`f+f=f`, no forest) vs proof-producing (keep the witness) | — |
-| value | `Q` / `Q_uf` | `{∗}(Trivial) → ℤ(AdditiveInt) → phase(PhaseCodec) → words(FreeProductPhase)` | `enrichment.Q_uf : Group` (**must be invertible** — the fold uses `inverse`) | phase / signed weight on each edge, `⊗`-accumulated by `canon` | SAFE→AMBER |
+| value | `Q` / `Q_uf` | `{∗}(Trivial) → ℤ(AdditiveInt) → phase(PhaseCodec) → words(FreeProductPhase)` | `enrichment.Q_uf : Group` (**must be invertible** — the fold uses `inverse`) | phase / signed weight on each edge, `⊗`-accumulated by `canon` (shipped: 0 on every edge; phases are cell values, §0.5) | SAFE→AMBER |
 | operational | `add` | `T (additive, keep all) / F (destructive normal form)` | `enrichment.add : bool` | quadrants Q1/Q2 (keep equivalents) vs Q3/Q4 (one reduced path) | — |
 | supply | `W` | `∅ → symmetric → comonoid/frobenius/duals/…` | `enrichment.W : Supply` (absorption flags DERIVE from it) | which structure the doctrine supplies; carries the per-op leg-symmetry `G_wire` | SAFE→RED |
 
@@ -150,7 +592,8 @@ coordinate's own `.tier`. This is the one table §4 / §10.4 / §14 point back t
 
 - **Enriched-UF labels.** `σ ∈ G` — the orientation/sign carried up a parent-pointer (XOR for `ℤ/2`, add
   for `ℤ`; `⟶ _valuegroup.Sign.compose`). `v ∈ Q` — the value/phase/weight, `⊗`-accumulated by `canon`
-  (`⟶ PhaseCodec`/`AdditiveInt`). `μ` (distinct from the sign `σ`) — a **rule substitution**
+  (`⟶ PhaseCodec`/`AdditiveInt`; shipped: always 0 on the pointer, phases are cell values `v(c)`, §0.5).
+  `μ` (distinct from the sign `σ`) — a **rule substitution**
   holes→terms (`⟶ proof.ProofStep.subst`). `≈[σ,v]` — the one enriched-equality primitive, read three
   ways: ignore `σ` ⇒ `=`; keep `σ` ⇒ `≲`; use `v` ⇒ weighted.
 - **Leg-symmetry `G_wire`** — a *separate* per-operator object from `G` (do **not** conflate: Cartesian/Markov
@@ -387,8 +830,9 @@ the union-find edges_:
   (planar/pivotal). `canonicalize(legs) → (canon, perm)` returns the witnessing permutation, which is
   **recorded as `leg_perm` on the proof step** and replayed by congruence (`_cong_step`), so the leg pairing
   is the recorded witness, not a greedy re-sort. (`Bₙ` braided legs are aspirational — there is no `Braided`
-  subclass yet; a braid today lives on the *edge* group `G` as the faithful free-group `Braid` with ℤ
-  writhe on `v`.) So "spiders as ranked vertices" IS the already-enriched row store (a row = a hypergraph
+  subclass yet; a braid today lives on the *edge* group `G`: the carrier's `IntUF` folds `Braid` as its ℤ/2
+  crossing-parity abelianization, the faithful free-group word runs only in the standalone `ValuedUF`, and a
+  ℤ writhe on `v` is not shipped — §0.1.) So "spiders as ranked vertices" IS the already-enriched row store (a row = a hypergraph
   vertex: op + ordered incidence + `(σ,v)` + the operator's `G_wire`), NOT a separate rotation structure.
   There is a SECOND, orthogonal absorbed axis — operator **multiplicity**: `A` ⇒ **sequence**, `AC` ⇒
   **multiset** (the `S_n` quotient above), `ACI` (idempotent) ⇒ **set** (duplicate legs collapse). The
@@ -405,7 +849,9 @@ edge, shipped literally (lowering unions a phaseless same-colour `(1,1)` spider 
 `σ`, no cell). The enrichment supplies everything the vertex needs; nothing is a doctrine special case:
 
 - **colour / crossing-parity rides `σ ∈ G`** on the pointer (Z/X as σ-parity; a Hadamard is the `σ=1`
-  α-edge); **phase / rank / writhe ride `v ∈ Q_uf`** — one value channel, read per doctrine;
+  α-edge); **phase / rank / writhe ride `v ∈ Q_uf`** — one value channel, read per doctrine (shipped: a
+  spider's phase is its own cell value `v(c)`, an interned value-id in the hashcons key, and the union-find's
+  `v` column is the identity on every shipped edge — §0.2, §0.5);
 - **leg-order is the per-operator match-time quotient `G_wire`** on the dart rank (`S_n` multiset · `1`
   exact = the row order · `Z_n` cyclic · `B_n` aspirational — the `G_wire` entry above) — never a stored
   rotation;
@@ -517,6 +963,27 @@ _superset_ of the legal matches, and convexity/roundness is the _filter_ selecti
 The design aim is _one columnar join_ (cheap, vectorised, the eqsat-community's relational matcher) whose
 answers are topologically sound. Whether, and for which rules, the post-filter can be dropped is open.
 
+### 3.6 Neighbouring representations compared **[GROUNDED; comparison]**
+
+The carrier sits among several representations; the comparison locates the one new idea — the generator is a
+vertex of an enriched union-find (§3.5) — against each neighbour.
+
+| representation | what it is | how this carrier differs |
+| --- | --- | --- |
+| e-graph `[willsey-2021-egg]` | e-nodes + e-classes + union-find; coarity 1 | egg's e-class is the single output wire; here a cell has many output wires, and the vertex reading (§3.5) generalises the e-class to an `(n,m)` generator |
+| e-hypergraph `[e-hyp]` | monoidal e-graph; `+` as a ⊥-hyperedge; DPOI | fixes the data (coarity > 1) and keeps `+` as a box; here `+` is engine-level, a union-find union of output classes, and the ⊥ e-box is reserved, not shipped (§3.5, Status issue 1) |
+| combinatorial map / rotation system | darts + α-involution + faces | a view of the rows, not a second structure: a row is a ranked vertex (op + ordered incidence + `(σ,v)`) (§3.5) |
+| polygraph / computad `[guiraud]` | generators and relations for n-categories | the grade tower is a polygraph presentation; meta-saturation is Squier/Tietze coherence (§4; not built); a doctrine is a composed PROP `[bonchi-2016-lawvere-composed-props; lack-2004-composing-props]` |
+| oriented graded poset / alifib `[hk-book; alifib]` | topologically sound diagram rewriting | adopts its shape and soundness story (§3.1–§3.3, §9) and adds the enriched union-find as the equality authority |
+| egglog `[zhang-2023-egglog]` | relational e-matching, Datalog with equality | reuses the conjunctive-query reading, over the `src`/`tgt` shards of `(n,m)` cells with a convexity filter (§11) |
+| diagram matching and data-parallel diagrams `[hadzihasanovic-2022-data-structures-diagram-rewriting; hadzihasanovic-2023-subdiagram-matching; wilson-2023-data-parallel-string-diagrams]` | topologically sound sub-diagram matching; columnar, data-parallel diagram algorithms | the same columnar direction; the shipped matcher is the interpreted conjunctive-query join of §11, not their matching algorithms |
+
+**Where this departs from the e-hypergraph.** In `[e-hyp]` the join `+` is a functorial box — a first-class
+hyperedge carrying two alternatives. Here two equivalent diagrams meet because their output wires are unioned
+in the one union-find (§10.1), and spider fusion is node-merge (§3.5); the box survives only as the reserved
+⊥-row for genuinely nondeterministic alternatives. That replacement is exact only on the cartesian /
+coarity-1 fragment (Status issue 1), so the e-box stays the reference semantics.
+
 ---
 
 ## 4. The doctrine ↔ complexity ↔ topology ladder (what "which composites are legal" costs)
@@ -596,6 +1063,42 @@ Three readings make this a genuine computability story, not a slogan:
   `fuel` is then a _resource bound_, and bounding it carves out resource-complexity classes (the
   metered/graded-monad view, §12). _If you fix the doctrine you fix the complexity class; if you make the
   theory itself the data you get a universal evaluator; if you bound the fuel you get a resource class._
+
+Saturation being a model of computation is the content of the monoidal-computer programme
+`[pavlovic-2013-monoidal-computer-i]`, and the diagonal self-reference behind the undecidability above (a
+theory saturating itself as data) is the setting of Lawvere's fixed-point theorem
+`[lawvere-1969-diagonal-ccc]`.
+
+### 4.2 The doctrine matrix — each shipped preset as enrichment coordinates **[DEF; read off `ehyp/core/enrichment.py`]**
+
+A doctrine is a point in `(G, Q_uf, G_wire, W)`, and its tier is the join of its contributors' tiers (§2.2,
+§4). The shipped presets:
+
+| preset | `G` | `Q_uf` | ladder `K_W` | `G_wire = Sₙ` on | absorbed at lowering | tier |
+| --- | --- | --- | --- | --- | --- | --- |
+| `MONOIDAL` | trivial | trivial | — | — | — | SAFE |
+| `CARTESIAN` | trivial | trivial | — | — | swaps, copy, discard | SAFE |
+| `MARKOV` | trivial | trivial | — | — | swaps, discard; hashcons off | SAFE |
+| `SYMMETRIC` | ℤ/2 | trivial | — | — | swaps, trace | AMBER |
+| `COMPACT_CLOSED` | ℤ/2 | trivial | `SnakeYank` | — | swaps | AMBER |
+| `RIGID`, `PIVOTAL` | trivial | trivial | `SnakeYank` | — | — | AMBER |
+| `FROBENIUS` | ℤ/2 | trivial | `SpiderFusion(Spider)` | `Spider` | swaps | RED |
+| `ZX` | ℤ/2 (colour on σ) | trivial | `SpiderFusion(spider)` | `spider` | swaps; `H` as the σ=1 edge | RED |
+| `ZX_EXPLICIT` | ℤ/2 | `PhaseCodec` | `SpiderFusion(Z, X)` | `Z`, `X` | swaps | RED |
+| `ZX_ABSORBED` | ℤ/2 | `PhaseCodec` | `SpiderFusion(Z, X)`, `PiCommute`, `SnakeYank` | `Z`, `X` | swaps | RED |
+| `BRAIDED` | `Braid` (ℤ/2 parity on `IntUF`) | trivial | — | — | — | OUT |
+| `RIBBON` | `Braid` (ℤ/2 parity on `IntUF`) | trivial | — | — | planar snake | OUT |
+
+In every preset a spider phase is the cell value `v(c)` (§0.5), not the union-find `v`. Every operator not
+listed under `G_wire = Sₙ` has exact leg order (`1`). The intended targets beyond the presets: planar /
+pivotal legs up to cyclic rotation `Zₙ` — the Delpeuch–Vicary planar constraint that legs may rotate but not
+cross `[delpeuch-2022-normalization-planar]` (`Cyclic` is defined; no preset drives it) — and braided legs as
+a braid word on `σ` with framing on `v` (not shipped). Leg-order is a **symmetry** (a quotient at canon time),
+whereas `σ` on the pointer is an **offset** (two colours on one wire must never be identified; the label
+guards and the label-aware `eq` keep them apart): the slotted-e-graph per-class symmetry
+`[steuwer-2025-slotted-egraphs]` living beside the group-labelled pointer, not merged with it. Confluence of
+the explicit-firing mode is governed by critical-pair analysis for string diagrams
+`[matsui-2025-critical-pair-enum]`.
 
 ---
 
@@ -689,8 +1192,10 @@ substitution holes→wires, distinct from the sign `σ`, §2.0.)
 > only when `G×Q` commutes. The non-abelian cases — `G = Braid` (OUT tier, §4) and a multi-colour value group
 > `Q = ⁎_c (ℚ/2ℤ)` (`⟶ _valuegroup.FreeProductPhase`, a RED-tier ZX residue) — do **not** ride this fragment;
 > they use the general groupoid of §3.4 (one label in a possibly-non-commutative group, `(cong)` needing the
-> interchange law), carried by `ValuedUF`, not the fast abelian `IntUF`. The shipped ZX stays in the fragment
-> by restricting to the per-σ-sector abelian phase (`PhaseCodec`).
+> interchange law), carried by `ValuedUF`, not the fast abelian `IntUF` — but the carrier always builds
+> `IntUF`, which folds `Braid` as its ℤ/2 crossing parity, so the faithful non-abelian path is not wired into
+> the engine (§0.1). The shipped ZX stays in the fragment by restricting to the per-σ-sector abelian phase
+> (`PhaseCodec`).
 
 ```
 (refl)   ─────────────────────           (inv)  Γ ⊢ p : a ≈[g] b            (g = (σ,v) ∈ G×Q)
@@ -1268,6 +1773,66 @@ incremental matches ⊆ standard), `[thune-2026-predicate-egraphs]` (scoped sub-
 carrier), `[delmas-2026-semi-persistent-egraph]` `mark`/`restore`, and
 `[coward-2026-rewriting-to-fixpoints]` link-but-don't-merge.
 
+**Absorbed rules are pruned.** Given an enrichment, a rule whose two sides reduce to the same canonical form
+need not fire: an absorbed structural axiom (spider cocommutativity, once `G_wire = Sₙ` sorts the legs) is
+trivial by construction. Shipped: `lower_rule` detects such a rule (`_rule_is_redundant_after_canon`) and
+lowers it diagonal-collapsed, so the canonizer is its only path — for the Frobenius/ZX spider laws, firing it
+would also diverge. Changing the enrichment therefore changes which rules are non-trivial: the more structure
+is absorbed, the fewer rules fire. This is the pruning half of meta-saturation (§4) read at one rule;
+meta-saturation itself is not built.
+
+**The descent ladder.** Descent need not stop at one rung. A step justified modulo an enrichment `E_k` can be
+elaborated into a sub-proof under a coarser `E_{k−1}`, down a finite ladder whose bottom rung absorbs
+nothing: prove first with absorption (a short proof, structural axioms silent), then zoom into one step by
+restricting the enrichment. Shipped: `descent_rungs(e)` (`⟶ core/enrichment.py`) declares the intermediate
+sibling rungs — only `ZX` has any (`ZX_ABSORBED`, `ZX_EXPLICIT`) — read by the `Theorem` sweep, above the
+generic opaquify-to-SYMMETRIC bottom rung that applies to every doctrine. It is the categorical face of
+Nelson–Oppen/Shostak theory-lemma expansion and of egg's congruence recursion, generalised from "expand a
+congruence edge" to "expand an absorbed canonizer edge", and it targets the gap that egg does not prove
+analysis-driven merges. To prove: termination (well-founded on the ladder) and endpoint preservation (each
+rung's canonizer convergent), with the trusted-leaf fallback above for non-convergent rungs. **[OPEN]**
+
+**Proof primitives.** The primitives a certificate uses are rule firings and congruence / leg-permutation
+steps. A leg canonicalisation under `G_wire` is itself a rewrite, so for topological soundness its permutation
+must be a legal move of the doctrine — free swaps for `Sₙ`, recorded rotations for `Zₙ`, a braid word for
+`Bₙ` `[zakhour-2026-proof-primitives]`. The shipped certificate records `leg_perm` on `CONGRUENCE` steps (§7).
+
+### 10.7 Practical examples — which enrichment coordinate does the work **[illustrative; theorems in `tests/theories/_catalog/`]**
+
+Each example is a `prove(lhs, rhs)` query: build both sides in discopy, saturate under the doctrine's axioms,
+and check that they land in one e-class (or, for a negative, that they do not). Each shows which coordinate of
+`E` does the work — a structural law is an enrichment, not a firing.
+
+1. **Spider fusion (Frobenius/ZX) — the cell value.** `Z(2,1,¼) ; Z(1,2,½) = Z(2,2,¾)`: two connected
+   same-colour spiders fuse to one cell carrying the external legs (the `SpiderFusion` rung, a node-merge,
+   §3.5), and the phases add on the fused cell's value `v(c)` (§0.5). Fusing to a wrong phase must fail:
+   `Z(2,2,0.99)` stays distinct, because the value is part of the hashcons key (`spider_fusion_Z`,
+   `phase_mismatch` in `_catalog/zx.py`).
+2. **Colour distinctness (ZX) — the sign `σ`.** `Z(2,1) ; X(1,2) ≠ Z(2,2)`. Under `ZX` the spider op is
+   colourless and colour is `σ ∈ ℤ/2` (`colours_on_sign`). Fusion merges only σ-compatible neighbours, the
+   σ-aware hashcons key (`2·root+σ`) keeps cross-colour cells apart, the matcher's label guard rejects a
+   cross-colour redex, and `eq` compares labels as well as roots. `assert_eq` itself does not detect a
+   conflicting label on an already-merged pair (§0.3 (I3)) (`colours_do_not_fuse`).
+3. **Hadamard is self-inverse (ZX) — the ℤ/2 fold.** `H ; H = id` while `H ≠ id`: under `ZX` a Hadamard is
+   the σ=1 union-find edge, not a cell (`involutions=("H",)`); two of them XOR to σ=0, the identity, and the
+   label-aware `eq` keeps a single `H` distinct from `id` (`hadamard_involution`, `hadamard_not_id`) — the
+   one-sign-bit-per-edge fold of §3.4 made literal. Under `ZX_EXPLICIT`/`ZX_ABSORBED` the Hadamard is a box
+   and these laws fire as rules.
+4. **The Frobenius law — cocommutative output legs (`G_wire = Sₙ`).** `(id⊗δ);(μ⊗id) = μ;δ` and its mirror:
+   each side fuses to one `S(2,2)` cell, and the two match because the spider's output legs are
+   interchangeable — compared as a multiset by the cocommutative boundary reader, with no firing (§0.3 (I1)
+   mark) (`frobL`, `frobR` in `_catalog/frobenius.py`).
+5. **Special law and identity removal — absorbed.** `δ ; μ = id`: comultiply-then-multiply fuses to a single
+   `S(1,1)`, and a phaseless `(1,1)` spider is a wire (§3.5), so it collapses to `id` (`special_law`;
+   `identity_removal` for ZX). The compact-closed snake is the same phenomenon one connectivity step up,
+   absorbed by the `SnakeYank` rung.
+6. **Bialgebra and Hopf — where saturation earns its keep.** The bialgebra law relates a two-spider composite
+   of opposite colours to a 2×2 grid of the dual operations; the antipode law defines the Hopf antipode. These
+   are the rules under which `2 wires ≢ 1` must be preserved (monogamy dropped ⇒ RED), which is why the
+   leg-union shortcut is unsound (§3.5), and why additive saturation matters: no single orientation reaches
+   the normal form, but the saturated store contains it and extraction reads it out `[bonchi-i]`
+   (`tests/theories/hopf.py`, `tests/theories/interacting_s_hopf.py`).
+
 ---
 
 ## 11. Matching: one interpreted conjunctive-query join + a topological filter
@@ -1307,6 +1872,13 @@ model motivating such a choice is exact `[zucker-2025-omelets-onions, src/toy.te
 `O(E·(N/E)^d)` (exponential in depth `d`), bottom-up `O(E^V·d·ln N)` (exponential in #vars `V`); `N/E`=1
 for ground terms (top-down dominates), `N/E≫1` under theories (bottom-up wins) — **[VERIFIED]**. This is a
 **future optimisation of the SAME interpreted plan**, not the current design. **[CONJECTURE C4; OPEN.]**
+
+**Lineage.** egglog `[zhang-2023-egglog]` reads READ as a conjunctive query and WRITE+REBUILD as the Datalog
+immediate-consequence operator with equality; worst-case-optimal joins
+`[wang-2023-free-join; zhang-2022-relational-e-matching]` then apply directly, and conjunctive queries have
+their own string-diagram presentation `[bonchi-2018-graphical-conjunctive-queries]`. The matcher here carries
+that reading to `(n,m)` cells: a pattern is a conjunctive query over the columnar `src`/`tgt` shards, joined
+on shared wires.
 
 ---
 
@@ -1371,6 +1943,12 @@ the `Q_uf` coordinate of `E`.
 | ------------------ | ----------------------- | ----------- | ------------------ | ------------------------------------- |
 | **UF pointer** `Q_uf` | invertible **group**    | yes         | yes (compose+inverse) | phase/orientation of an equality (dynamics) |
 | **cell-row overlay** `Q` | quantale / semiring | no          | no (read-only)     | cost extraction · schedule mask (analysis)  |
+
+**Neighbouring levers.** Optimal extraction is NP-hard in general, with strong exact and heuristic solvers
+`[yin-2025-e-boost-extraction; sun-2024-egraphs-as-circuits]` that would plug into the same overlay;
+incremental re-saturation `[soi-2025-incremental-equality-saturation]` and sketch-guided search
+`[koehler-2021-equality-saturation-graph-rewriting]` are further scheduling levers. A learned scheduler over
+the rule mask is open ([C7], §15).
 
 ---
 
@@ -1530,6 +2108,50 @@ walk over the `ProofForest` (§7), and the Lean check is a placeholder (Status i
   the 2-cat/CCC case `[e-graphs-bindings]`; scaling the closed/internal-hom binding story to full n-categories
   (alifib's setting) is open. **[OPEN.]**
 
+### 15.1 Applications — target domains **[SPECULATIVE; none benchmarked here]**
+
+Each is a doctrine (a point in `(G, Q_uf, G_wire, W)`, §4.2) plus a rule set, run through the same loop.
+
+- **Boolean and arithmetic circuits.** The classic egg/egglog target — circuits under De Morgan, absorption and
+  constant folding `[willsey-2021-egg; nandi-2021-rewrite-rules]`; here AC laws are absorbed, not fired.
+- **Quantum circuits and the ZX-calculus.** Colour on `σ`, phase on the cell value; spider fusion, colour
+  change, Hadamard involution, bialgebra and Hopf `[vandewetering-2020-zx-calculus; pyzx]`, with circuit
+  optimisation and equivalence checking as saturation + extraction; graphical algebraic geometry
+  `[gao-2026-graphical-algebraic-geometry]` is a further oracle.
+- **Tensor networks.** Contraction and factorisation as spider fusion/unfusion; the TASO/TENSAT
+  graph-substitution corpus `[yang-2021-tensat]` supplies many verified `lhs ≅ rhs` pairs.
+- **Diagrammatic first-order logic.** The calculus of `[bonchi-2024-diagrammatic-fol]`; entailment is directed
+  `≲`, so this needs one-way proof search, which the engine does not realise (Status issue 2).
+- **Proofs of diagrams.** Replay and search the worked-proof corpora of chyp `[chyp]` and the ZX literature;
+  export certificates to Lean/mathlib `[mathlib4; rossel-2026-pen-paper-eqsat-lean]` (Status issue 6).
+- **Linear logic and λ-calculus.** String diagrams for λ-calculi `[ghica-2023-string-diagrams-lambda-calculi]`
+  and linear λ-terms as trivalent maps `[zeilberger-2015-linear-lambda-trivalent-maps]`; binders ride the
+  `parent` column and α-equivalence the `G = Sym` coordinate (§14, `[e-graphs-bindings]`); the binder theory
+  is second-order algebraic `[fiore-mahmoud-2010-second-order-algebraic-theories]`, and the directed-`Hom`
+  reading is directed type theory `[ttt; neumann-2025-judgmental-dtt]`.
+- **Chemistry.** Reaction networks as monoidal diagrams; retrosynthetic disconnection rules as a saturation
+  target.
+- **Categorical NLP.** discopy's original domain `[defelice-2020-discopy]`: distributional-compositional
+  pipelines with theory-driven rewriting and normalisation.
+- **Compilers and numerics.** The MLIR eqsat dialect `[merckx-2025-eqsat-mlir-dialect]` and Herbie-style
+  floating-point rewriting `[panchekha-2015-herbie]` — non-destructive rewriting with a cost model, here with
+  categorical structure and checkable proofs.
+
+### 15.2 Further open work **[OPEN]**
+
+- **Completing the leg-symmetry lattice.** `Zₙ` (planar/pivotal, cyclic-min) and `Bₙ` (braided, braid normal
+  form) would make planar and braided first-class rather than approximated (§4.2); `Bₙ` needs the
+  category-valued union-find (`inverse` optional, §3.4), since a braid is non-abelian
+  `[delpeuch-vicary]`.
+- **Labelled proof edges.** Thread the real `(σ,v)` onto proof edges (every recording site stores `(0,0)` today,
+  §7) and record leg permutations as first-class steps; the minimum-spanning-tree selection of a shortest proof
+  `[flatt-2022-small-proofs-congruence]` becomes available once edges carry weights.
+- **Which symmetries to build in.** Which symmetries a prover should absorb is itself a design question
+  `[olejniczak-2026-rewriting-categories]`; e-graph intersection has known limits
+  `[flatt-2022-egraph-intersection]`.
+- **Enriched adequacy.** The enriched loop's fixpoint is the free enriched model, extending `[suciu]` to the
+  `(σ,v)`-labelled setting (§9.3).
+
 ---
 
 ## 16. References (keys + links)
@@ -1573,6 +2195,44 @@ distributed and are downloaded by `scripts/fetch_references.py`.
 - `[soi-2025-incremental-equality-saturation]` Soi, _Incremental Equality Saturation_ (EGRAPHS 2025). https://rupanshusoi.github.io/pdfs/egraphs-25.pdf. Version-gated region saturation (incremental matches ⊆ standard), §10.6.
 - `[thune-2026-predicate-egraphs]` Ågren Thuné, _Predicate E-Graphs with Symbolic Conditional Rewriting_ (EGRAPHS 2026). https://pldi26.sigplan.org/details/egraphs-2026-papers/3/Predicate-E-Graphs-with-Symbolic-Conditional-Rewriting. Scoped sub-congruence sharing the carrier, §10.6.
 - `[coward-2026-rewriting-to-fixpoints]` Coward, Zhang, Zucker, Silva, _From Rewriting to Fixpoints: Solving Recursive Equations with E-Graphs_ (EGRAPHS 2026). https://pldi26.sigplan.org/details/egraphs-2026-papers/12/From-Rewriting-to-Fixpoints-Solving-Recursive-Equations-with-E-Graphs. Link-but-don't-merge, §10.6.
+- `[willsey-2021-egg]` Willsey, Nandi, Wang, Flatt, Tatlock, Panchekha, _egg: Fast and Extensible Equality Saturation_ (PACMPL 2021). https://arxiv.org/abs/2004.03082. §1.1, §3.6, §15.1.
+- `[zhang-2023-egglog]` Zhang, Wang, Flatt, Cao, Zucker, Rosenthal, Tatlock, Willsey, _Better Together: Unifying Datalog and Equality Saturation_ (PACMPL 2023). https://arxiv.org/abs/2304.04332. §1.1, §3.6, §11.
+- `[cheli-2021-metatheory-jl]` Cheli, _Metatheory.jl: Fast and Elegant Algebraic Computation in Julia with Extensible Equality Saturation_ (JOSS 2021). https://arxiv.org/abs/2102.07888. §1.1.
+- `[defelice-2020-discopy]` de Felice, Toumi, Coecke, _DisCoPy: Monoidal Categories in Python_ (ACT 2020; EPTCS 333, 2021). https://arxiv.org/abs/2005.02975. §1.1, §15.1.
+- `[chyp]` Kissinger, _Chyp: an interactive theorem prover for string diagrams_ (2024). https://github.com/akissinger/chyp. §1.1, §15.1.
+- `[brown-2021-computational-category-theoretic-rewriting]` Brown, Patterson, Hanks, Fairbanks, _Computational Category-Theoretic Rewriting_ (2021). https://arxiv.org/abs/2111.03784. §1.1.
+- `[wang-2023-free-join]` Wang, Willsey, Suciu, _Free Join: Unifying Worst-Case Optimal and Traditional Joins_ (SIGMOD 2023). https://arxiv.org/abs/2301.10841. §1.1, §11.
+- `[bonchi-2018-graphical-conjunctive-queries]` Bonchi, Seeber, Sobociński, _Graphical Conjunctive Queries_ (2018). https://arxiv.org/abs/1804.07626. §11.
+- `[flatt-2022-small-proofs-congruence]` Flatt, Coward, Willsey, Tatlock, Panchekha, _Small Proofs from Congruence Closure_ (FMCAD 2022). https://arxiv.org/abs/2209.03398. §1.1, §15.2.
+- `[flatt-2022-egraph-intersection]` Flatt, _Limitations of E-Graph Intersection_ (blog post, 2022). https://www.oflatt.com/egraph-union-intersect.html. §15.2.
+- `[mathlib4]` The mathlib Community, _Mathlib: the Lean 4 mathematical library_. https://github.com/leanprover-community/mathlib4. §1.1, §15.1.
+- `[zakhour-2026-proof-primitives]` Zakhour, Cesario, Weisenburger, Salvaneschi, _Proof Primitives for Equality Saturation-Based Automated Provers_ (preprint, 2026). https://programming-group.com/assets/pdf/papers/2026_Proof-Primitives-for-Equality-Saturation-Based-Automated-Provers.pdf. §1.1, §10.6.
+- `[bonchi-2016-lawvere-composed-props]` Bonchi, Sobociński, Zanasi, _Lawvere Categories as Composed PROPs_ (CMCS 2016). https://doi.org/10.1007/978-3-319-40370-0_3. §3.6.
+- `[lack-2004-composing-props]` Lack, _Composing PROPs_ (Theory and Applications of Categories 13, 2004). http://www.tac.mta.ca/tac/volumes/13/9/13-09.pdf. §3.6.
+- `[hadzihasanovic-2022-data-structures-diagram-rewriting]` Hadzihasanovic, Kessler, _Data Structures for Topologically Sound Higher-Dimensional Diagram Rewriting_ (ACT 2022; EPTCS 380, 2023). https://arxiv.org/abs/2209.09509. §3.6.
+- `[hadzihasanovic-2023-subdiagram-matching]` Hadzihasanovic, Kessler, _Higher-Dimensional Subdiagram Matching_ (2023). https://arxiv.org/abs/2304.09216. §3.6.
+- `[wilson-2023-data-parallel-string-diagrams]` Wilson, Zanasi, _Data-Parallel Algorithms for String Diagrams_ (2023). https://arxiv.org/abs/2305.01041. §3.6.
+- `[delpeuch-2022-normalization-planar]` Delpeuch, Vicary, _Normalization for Planar String Diagrams and a Quadratic Equivalence Algorithm_ (LMCS 18(1), 2022). https://arxiv.org/abs/1804.07832. §4.2.
+- `[steuwer-2025-slotted-egraphs]` Schneider, Rossel, Shaikhha, Goens, Koehler, Steuwer, _Slotted E-Graphs: First-Class Support for (Bound) Variables in E-Graphs_ (PACMPL 2025). https://doi.org/10.1145/3729326. §4.2.
+- `[matsui-2025-critical-pair-enum]` Matsui, Obi, Sabbagh, Torres, Kessler, Meleiro, Muroya, _A Critical Pair Enumeration Algorithm for String Diagram Rewriting_ (EPTCS 442, 2026). https://arxiv.org/abs/2603.09433. §4.2.
+- `[pavlovic-2013-monoidal-computer-i]` Pavlovic, _Monoidal Computer I: Basic Computability by String Diagrams_ (Information and Computation, 2013). https://arxiv.org/abs/1208.5205. §4.1.
+- `[lawvere-1969-diagonal-ccc]` Lawvere, _Diagonal Arguments and Cartesian Closed Categories_ (1969; reprinted in TAC Reprints 15, 2006). http://www.tac.mta.ca/tac/reprints/articles/15/tr15.pdf. §4.1.
+- `[yin-2025-e-boost-extraction]` Yin, Song, Chen, Cai, Zhang, Yu, _e-boost: Boosted E-Graph Extraction with Adaptive Heuristics and Exact Solving_ (2025). https://arxiv.org/abs/2508.13020. §12.
+- `[sun-2024-egraphs-as-circuits]` Sun, Zhang, Ni, _E-Graphs as Circuits, and Optimal Extraction via Treewidth_ (2024). https://arxiv.org/abs/2408.17042. §12.
+- `[koehler-2021-equality-saturation-graph-rewriting]` Koehler, Trinder, Steuwer, _Sketch-Guided Equality Saturation: Scaling Equality Saturation to Complex Optimizations of Functional Programs_ (2021). https://arxiv.org/abs/2111.13040. §12.
+- `[nandi-2021-rewrite-rules]` Nandi et al., _Rewrite Rule Inference Using Equality Saturation_ (PACMPL 2021). https://doi.org/10.1145/3485496. §15.1.
+- `[vandewetering-2020-zx-calculus]` van de Wetering, _ZX-calculus for the working quantum computer scientist_ (2020). https://arxiv.org/abs/2012.13966. §15.1.
+- `[pyzx]` Kissinger, van de Wetering, _PyZX: Python library for the ZX-calculus_. https://github.com/zxcalc/pyzx. §15.1.
+- `[gao-2026-graphical-algebraic-geometry]` Gao, Shaikh, Kissinger, _Graphical Algebraic Geometry: From Ideals and Varieties to Quantum Calculi_ (2026). https://arxiv.org/abs/2605.13993. §15.1.
+- `[yang-2021-tensat]` Yang, Phothilimthana, Wang, Willsey, Roy, Pienaar, _Equality Saturation for Tensor Graph Superoptimization_ (MLSys 2021). https://arxiv.org/abs/2101.01332. §15.1.
+- `[bonchi-2024-diagrammatic-fol]` Bonchi, Di Giorgio, Haydon, Sobociński, _Diagrammatic Algebra of First Order Logic_ (LICS 2024). https://arxiv.org/abs/2401.07055. §15.1.
+- `[ghica-2023-string-diagrams-lambda-calculi]` Ghica, Zanasi, _String Diagrams for λ-calculi and Functional Computation_ (2023). https://arxiv.org/abs/2305.18945. §15.1.
+- `[zeilberger-2015-linear-lambda-trivalent-maps]` Zeilberger, _Linear lambda terms as invariants of rooted trivalent maps_ (JFP 2016). https://arxiv.org/abs/1512.06751. §15.1.
+- `[fiore-mahmoud-2010-second-order-algebraic-theories]` Fiore, Mahmoud, _Second-Order Algebraic Theories_ (MFCS 2010). https://arxiv.org/abs/1308.5409. §15.1.
+- `[neumann-2025-judgmental-dtt]` Neumann, _A Judgmental Construction of Directed Type Theory_ (2025). https://arxiv.org/abs/2510.17494. §15.1.
+- `[merckx-2025-eqsat-mlir-dialect]` Merckx, Lopoukhine, Coward, Cheng, De Sutter, Grosser, _eqsat: An Equality Saturation Dialect for Non-destructive Rewriting_ (2025). https://arxiv.org/abs/2505.09363. §15.1.
+- `[panchekha-2015-herbie]` Panchekha, Sanchez-Stern, Wilcox, Tatlock, _Automatically Improving Accuracy for Floating Point Expressions_ (PLDI 2015). https://doi.org/10.1145/2737924.2737959. §15.1.
+- `[olejniczak-2026-rewriting-categories]` Olejniczak, Dimitrov, Huang, Cuenca Grau, Kim, Ceylan, _What are the Right Symmetries for Formal Theorem Proving?_ (2026). https://arxiv.org/abs/2605.22257. §15.2.
 
 ---
 
