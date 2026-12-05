@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2304.04332: https://export.arxiv.org/api/query?id_list=2304.04332 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2304.04332v4</id>
+    <title>Better Together: Unifying Datalog and Equality Saturation</title>
+    <updated>2023-05-15T18:14:12Z</updated>
+    <link href="https://arxiv.org/abs/2304.04332v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.04332v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present egglog, a fixpoint reasoning system that unifies Datalog and equality saturation (EqSat). Like Datalog, it supports efficient incremental execution, cooperating analyses, and lattice-based reasoning. Like EqSat, it supports term rewriting, efficient congruence closure, and extraction of optimized terms.
+  We identify two recent applications--a unification-based pointer analysis in Datalog and an EqSat-based floating-point term rewriter--that have been hampered by features missing from Datalog but found in EqSat or vice-versa. We evaluate egglog by reimplementing those projects in egglog. The resulting systems in egglog are faster, simpler, and fix bugs found in the original systems.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-10T00:04:56Z</published>
+    <arxiv:comment>PLDI 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Yihong Zhang</name>
+    </author>
+    <author>
+      <name>Yisu Remy Wang</name>
+    </author>
+    <author>
+      <name>Oliver Flatt</name>
+    </author>
+    <author>
+      <name>David Cao</name>
+    </author>
+    <author>
+      <name>Philip Zucker</name>
+    </author>
+    <author>
+      <name>Eli Rosenthal</name>
+    </author>
+    <author>
+      <name>Zachary Tatlock</name>
+    </author>
+    <author>
+      <name>Max Willsey</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2511.20782: https://export.arxiv.org/api/query?id_list=2511.20782 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2511.20782v4</id>
+    <title>Optimism in Equality Saturation</title>
+    <updated>2026-04-16T05:47:05Z</updated>
+    <link href="https://arxiv.org/abs/2511.20782v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.20782v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Equality saturation is a program optimization technique based on non-destructive rewriting and a form of abstract interpretation called e-class analysis. Existing e-class analyses are pessimistic and therefore typically imprecise when analyzing cyclic programs, such as those in SSA form. We show that a straightforward optimistic variant of e-class analysis can result in unsoundness, due to a subtlety in how e-graphs represent programs. We propose an abstract interpretation algorithm that circumvents this issue and can optimistically analyze e-graphs during equality saturation. This results in a unified algorithm for optimistic analysis and non-destructive rewriting. We implement a prototype abstract interpreter and equality saturation tool for SSA programs. Our tool exhibits precision improvements over pure abstract interpretation (without rewriting) and pessimistic e-class analysis on example programs. Additionally, its performance is comparable to existing abstract interpretation and e-class analysis techniques.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-25T19:19:31Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Russel Arbore</name>
+    </author>
+    <author>
+      <name>Alvin Cheung</name>
+    </author>
+    <author>
+      <name>Max Willsey</name>
+    </author>
+    <arxiv:doi>10.1145/3808302</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3808302" title="doi"/>
+  </entry>
+</feed>

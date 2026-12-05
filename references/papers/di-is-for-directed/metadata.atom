@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2409.10237: https://export.arxiv.org/api/query?id_list=2409.10237 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2409.10237v2</id>
+    <title>Di- is for Directed: First-Order Directed Type Theory via Dinaturality</title>
+    <updated>2026-01-05T17:49:33Z</updated>
+    <link href="https://arxiv.org/abs/2409.10237v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.10237v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show how dinaturality plays a central role in the interpretation of directed type theory where types are interpreted as (1-)categories and directed equality is represented by $\hom$-functors. We present a general elimination principle based on dinaturality for directed equality which very closely resembles the $J$-rule used in Martin-Löf type theory, and we highlight which syntactical restrictions are needed to interpret this rule in the context of directed equality. We then use these rules to characterize directed equality as a left relative adjoint to a functor between (para)categories of dinatural transformations which contracts together two variables appearing naturally with a single dinatural one, with the relative functor imposing the syntactic restrictions needed. We then argue that the quantifiers of such a directed type theory should be interpreted as ends and coends, which dinaturality allows us to present in adjoint-like correspondences to a weakening functor. Using these rules we give a formal interpretation to Yoneda reductions and (co)end calculus, and we use logical derivations to prove the Fubini rule for quantifier exchange, the adjointness property of Kan extensions via (co)ends, exponential objects of presheaves, and the (co)Yoneda lemma. We show transitivity (composition), congruence (functoriality), and transport (coYoneda) for directed equality by closely following the same approach of Martin-Löf type theory, with the notable exception of symmetry. We formalize our main theorems in Agda.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-16T12:35:00Z</published>
+    <arxiv:comment>41 pages, POPL 2026. Extended version with Appendix. Previously known as "Directed equality with dinaturality"</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Andrea Laretto</name>
+    </author>
+    <author>
+      <name>Fosco Loregian</name>
+    </author>
+    <author>
+      <name>Niccolò Veltri</name>
+    </author>
+    <arxiv:doi>10.1145/3776703</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3776703" title="doi"/>
+  </entry>
+</feed>

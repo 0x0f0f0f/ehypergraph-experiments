@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2007.14505: https://export.arxiv.org/api/query?id_list=2007.14505 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2007.14505v1</id>
+    <title>Diagrammatic sets and rewriting in weak higher categories</title>
+    <updated>2020-07-28T22:21:48Z</updated>
+    <link href="https://arxiv.org/abs/2007.14505v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.14505v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We revisit Kapranov and Voevodsky's idea of spaces modelled on combinatorial pasting diagrams, now as a framework for higher-dimensional rewriting and the basis of a model of weak omega-categories. In the first part, we elaborate on Steiner's theory of directed complexes as a combinatorial foundation. We individuate convenient classes of directed complexes and develop the theory of diagrammatic sets relative to one such class. We study a notion of equivalence internal to a diagrammatic set, and single out as models of weak omega-categories those diagrammatic sets whose every composable diagram is connected by an equivalence to a single cell. We then define a semistrict model providing algebraic composites and study the embedding of strict omega-categories into this model. Finally, we prove a version of the homotopy hypothesis for the infinity-groupoids in the weak model, and exhibit a specific mistake in a proof by Kapranov and Voevodsky that had previously been refuted indirectly.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-28T22:21:48Z</published>
+    <arxiv:comment>94 pages. Largely supersedes arXiv:1909.07639, covering and improving most of its content</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Amar Hadzihasanovic</name>
+    </author>
+  </entry>
+</feed>

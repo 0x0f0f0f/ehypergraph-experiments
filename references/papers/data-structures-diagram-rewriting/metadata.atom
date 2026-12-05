@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2209.09509: https://export.arxiv.org/api/query?id_list=2209.09509 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2209.09509v3</id>
+    <title>Data Structures for Topologically Sound Higher-Dimensional Diagram Rewriting</title>
+    <updated>2023-07-31T10:29:58Z</updated>
+    <link href="https://arxiv.org/abs/2209.09509v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.09509v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a computational implementation of diagrammatic sets, a model of higher-dimensional diagram rewriting that is "topologically sound": diagrams admit a functorial interpretation as homotopies in cell complexes. This has potential applications both in the formalisation of higher algebra and category theory and in computational algebraic topology. We describe data structures for well-formed shapes of diagrams of arbitrary dimensions and provide a solution to their isomorphism problem in time O(n^3 log n). On top of this, we define a type theory for rewriting in diagrammatic sets and provide a semantic characterisation of its syntactic category. All data structures and algorithms are implemented in the Python library rewalt, which also supports various visualisations of diagrams.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-20T06:54:24Z</published>
+    <arxiv:comment>In Proceedings ACT 2022, arXiv:2307.15519</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>EPTCS 380, 2023, pp. 111-127</arxiv:journal_ref>
+    <author>
+      <name>Amar Hadzihasanovic</name>
+    </author>
+    <author>
+      <name>Diana Kessler</name>
+    </author>
+    <arxiv:doi>10.4204/EPTCS.380.7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4204/EPTCS.380.7" title="doi"/>
+  </entry>
+</feed>

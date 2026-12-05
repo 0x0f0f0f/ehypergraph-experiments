@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2005.02975: https://export.arxiv.org/api/query?id_list=2005.02975 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2005.02975v3</id>
+    <title>DisCoPy: Monoidal Categories in Python</title>
+    <updated>2021-01-29T02:15:47Z</updated>
+    <link href="https://arxiv.org/abs/2005.02975v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.02975v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce DisCoPy, an open source toolbox for computing with monoidal categories. The library provides an intuitive syntax for defining string diagrams and monoidal functors. Its modularity allows the efficient implementation of computational experiments in the various applications of category theory where diagrams have become a lingua franca. As an example, we used DisCoPy to perform natural language processing on quantum hardware for the first time.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-06T17:27:39Z</published>
+    <arxiv:comment>In Proceedings ACT 2020, arXiv:2101.07888</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>EPTCS 333, 2021, pp. 183-197</arxiv:journal_ref>
+    <author>
+      <name>Giovanni de Felice</name>
+    </author>
+    <author>
+      <name>Alexis Toumi</name>
+    </author>
+    <author>
+      <name>Bob Coecke</name>
+    </author>
+    <arxiv:doi>10.4204/EPTCS.333.13</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4204/EPTCS.333.13" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2503.13536: https://export.arxiv.org/api/query?id_list=2503.13536 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2503.13536v2</id>
+    <title>A Survey on Lawvere's Fixed-Point Theorem</title>
+    <updated>2026-10-12T10:00:52Z</updated>
+    <link href="https://arxiv.org/abs/2503.13536v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.13536v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lawvere's fixed-point theorem organizes self-reference around a representation hypothesis and a diagonal calculation. This survey develops its set-theoretic, finite-product, and cartesian closed formulations while distinguishing representation on points from equality of whole morphisms. Detailed applications include Cantor's theorem, arithmetic diagonalization, a truth-schema obstruction, an incompleteness consequence with explicit assumptions, the halting problem, and Kleene's recursion theorem. A powerset dcpo supplies a nontrivial positive representation of continuous maps and illustrates the difference between fixed-point existence, a uniform operator, and a least fixed point. Further sections compare parameterized recursion and trace, substructural and relational generalizations, constructive witness data, and topological variants. Throughout, the relevant maps, equality relations, and additional hypotheses are kept explicit. Worked examples use finite tables, Boolean equations, numerical function codes, factorial approximations, and self-output programs. The survey is intended for readers beginning category theory who wish to understand both the common diagonal mechanism and the work required in its applications.</summary>
+    <category term="math.GM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-15T14:48:51Z</published>
+    <arxiv:comment>25 pages. Second edition: corrected categorical formulations and expanded coverage of logic, computability, domain theory, and generalizations; twelve additional worked examples and updated references</arxiv:comment>
+    <arxiv:primary_category term="math.GM"/>
+    <author>
+      <name>Joaquim Reizi Higuchi</name>
+    </author>
+  </entry>
+</feed>

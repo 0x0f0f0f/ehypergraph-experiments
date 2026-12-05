@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2504.11225: https://export.arxiv.org/api/query?id_list=2504.11225 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2504.11225v2</id>
+    <title>Doctrinal Semantics of Directed First-Order Logic</title>
+    <updated>2026-05-11T14:43:34Z</updated>
+    <link href="https://arxiv.org/abs/2504.11225v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.11225v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a first-order logic equipped with an "asymmetric" directed notion of equality, which can be thought of as rewrites between terms, allowing for types to be interpreted as preorders. The logic is equipped with a precise syntactic system of polarities, inspired by dinaturality, that keeps track of the occurrence of variables (positive/negative/both). We use this to give a characterization of directed equality as a relative left adjoint, generalizing the idea by Lawvere of equality as left adjoint; intuitively, the relativeness is used to capture the syntactic restriction that avoids symmetry of equality. The semantics of this logic and its system of variances is captured categorically using the notion of directed doctrine, which we prove sound and complete with respect to the syntax. Moreover, we prove that the classical fragment of our directed logic is complete with respect to a standard semantics in preorders.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-15T14:28:05Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Andrea Laretto</name>
+    </author>
+    <author>
+      <name>Fosco Loregian</name>
+    </author>
+    <author>
+      <name>Niccolò Veltri</name>
+    </author>
+  </entry>
+</feed>

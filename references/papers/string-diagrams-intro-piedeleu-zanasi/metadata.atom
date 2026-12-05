@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2305.08768: https://export.arxiv.org/api/query?id_list=2305.08768 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2305.08768v3</id>
+    <title>An Introduction to String Diagrams for Computer Scientists</title>
+    <updated>2023-11-22T09:46:51Z</updated>
+    <link href="https://arxiv.org/abs/2305.08768v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.08768v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This document is an elementary introduction to string diagrams. It takes a computer science perspective: rather than using category theory as a starting point, we build on intuitions from formal language theory, treating string diagrams as a syntax with its semantics. After the basic theory, pointers are provided to contemporary applications of string diagrams in various fields of science.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-15T16:26:26Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Robin Piedeleu</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

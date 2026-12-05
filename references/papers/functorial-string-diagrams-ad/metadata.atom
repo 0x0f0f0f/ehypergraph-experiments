@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2107.13433: https://export.arxiv.org/api/query?id_list=2107.13433 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2107.13433v1</id>
+    <title>Functorial String Diagrams for Reverse-Mode Automatic Differentiation</title>
+    <updated>2021-07-28T15:25:32Z</updated>
+    <link href="https://arxiv.org/abs/2107.13433v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.13433v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We enhance the calculus of string diagrams for monoidal categories with hierarchical features in order to capture closed monoidal (and cartesian closed) structure. Using this new syntax we formulate an automatic differentiation algorithm for (applied) simply typed lambda calculus in the style of [Pearlmutter and Siskind 2008] and we prove for the first time its soundness. To give an efficient yet principled implementation of the AD algorithm we define a sound and complete representation of hierarchical string diagrams as a class of hierarchical hypergraphs we call hypernets.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-28T15:25:32Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Mario Alvarez-Picallo</name>
+    </author>
+    <author>
+      <name>Dan R. Ghica</name>
+    </author>
+    <author>
+      <name>David Sprunger</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

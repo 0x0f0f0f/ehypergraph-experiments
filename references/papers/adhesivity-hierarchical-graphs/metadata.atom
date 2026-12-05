@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2201.00233: https://export.arxiv.org/api/query?id_list=2201.00233 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2201.00233v3</id>
+    <title>A new criterion for $\mathcal{M}, \mathcal{N}$-adhesivity, with an application to hierarchical graphs</title>
+    <updated>2022-06-15T17:42:08Z</updated>
+    <link href="https://arxiv.org/abs/2201.00233v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.00233v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Adhesive categories provide an abstract framework for the algebraic approach to rewriting theory, where many general results can be recast and uniformly proved. However, checking that a model satisfies the adhesivity properties is sometimes far from immediate. In this paper we present a new criterion giving a sufficient condition for $\mathcal{M}, \mathcal{N}$-adhesivity, a generalisation of the original notion of adhesivity. We apply it to several existing categories, and in particular to hierarchical graphs, a formalism that is notoriously difficult to fit in the mould of algebraic approaches to rewriting and for which various alternative definitions float around.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-01T19:03:44Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Davide Castelnovo</name>
+    </author>
+    <author>
+      <name>Fabio Gadducci</name>
+    </author>
+    <author>
+      <name>Marino Miculan</name>
+    </author>
+  </entry>
+</feed>

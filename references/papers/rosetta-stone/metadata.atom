@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 0903.0340: https://export.arxiv.org/api/query?id_list=0903.0340 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/0903.0340v3</id>
+    <title>Physics, Topology, Logic and Computation: A Rosetta Stone</title>
+    <updated>2009-06-06T00:45:58Z</updated>
+    <link href="https://arxiv.org/abs/0903.0340v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0903.0340v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In physics, Feynman diagrams are used to reason about quantum processes. In the 1980s, it became clear that underlying these diagrams is a powerful analogy between quantum physics and topology: namely, a linear operator behaves very much like a "cobordism". Similar diagrams can be used to reason about logic, where they represent proofs, and computation, where they represent programs. With the rise of interest in quantum cryptography and quantum computation, it became clear that there is extensive network of analogies between physics, topology, logic and computation. In this expository paper, we make some of these analogies precise using the concept of "closed symmetric monoidal category". We assume no prior knowledge of category theory, proof theory or computer science.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-03-02T20:38:42Z</published>
+    <arxiv:comment>73 pages, 8 encapsulated postscript figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Physics, topology, logic and compIn New Structures for Physics, ed. Bob Coecke, Lecture Notes in Physics vol. 813, Springer, Berlin, 2011, pp. 95-174</arxiv:journal_ref>
+    <author>
+      <name>John C. Baez</name>
+    </author>
+    <author>
+      <name>Mike Stay</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-642-12821-9_2</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-642-12821-9_2" title="doi"/>
+  </entry>
+</feed>

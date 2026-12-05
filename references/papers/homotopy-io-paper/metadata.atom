@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2402.13179: https://export.arxiv.org/api/query?id_list=2402.13179 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2402.13179v1</id>
+    <title>homotopy.io: a proof assistant for finitely-presented globular $n$-categories</title>
+    <updated>2024-02-20T17:46:49Z</updated>
+    <link href="https://arxiv.org/abs/2402.13179v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.13179v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the proof assistant homotopy.io for working with finitely-presented semistrict higher categories. The tool runs in the browser with a point-and-click interface, allowing direct manipulation of proof objects via a graphical representation. We describe the user interface and explain how the tool can be used in practice. We also describe the essential subsystems of the tool, including collapse, contraction, expansion, typechecking, and layout, as well as key implementation details including data structure encoding, memoisation, and rendering. These technical innovations have been essential for achieving good performance in a resource-constrained setting.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-20T17:46:49Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Nathan Corbyn</name>
+    </author>
+    <author>
+      <name>Lukas Heidemann</name>
+    </author>
+    <author>
+      <name>Nick Hu</name>
+    </author>
+    <author>
+      <name>Chiara Sarti</name>
+    </author>
+    <author>
+      <name>Calin Tataru</name>
+    </author>
+    <author>
+      <name>Jamie Vicary</name>
+    </author>
+  </entry>
+</feed>

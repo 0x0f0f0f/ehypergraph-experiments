@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2511.16852: https://export.arxiv.org/api/query?id_list=2511.16852 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2511.16852v2</id>
+    <title>Cubical coherent confluence, $ω$-groupoids and the cube equation</title>
+    <updated>2025-12-10T19:35:37Z</updated>
+    <link href="https://arxiv.org/abs/2511.16852v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.16852v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the confluence property of abstract rewriting systems internal to cubical categories. We introduce cubical contractions, a higher-dimensional generalisation of reductions to normal forms, and employ them to construct cubical polygraphic resolutions of convergent rewriting systems. Within this categorical framework, we establish cubical proofs of fundamental rewriting results -- Newman's lemma, the Church-Rosser theorem, and Squier's coherence theorem -- via the pasting of cubical coherence cells. We moreover derive, in purely categorical terms, the cube law known from the $λ$-calculus and Garside theory. As a consequence, we show that every convergent abstract rewriting system freely generates an acyclic cubical groupoid, in which higher-dimensional generators can be replaced by degenerate cells beyond dimension two.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-20T23:28:04Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Philippe Malbos</name>
+    </author>
+    <author>
+      <name>Tanguy Massacrier</name>
+    </author>
+    <author>
+      <name>Georg Struth</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 0908.3347: https://export.arxiv.org/api/query?id_list=0908.3347 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/0908.3347v1</id>
+    <title>A survey of graphical languages for monoidal categories</title>
+    <updated>2009-08-23T23:53:43Z</updated>
+    <link href="https://arxiv.org/abs/0908.3347v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0908.3347v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  This article is intended as a reference guide to various notions of monoidal categories and their associated string diagrams. It is hoped that this will be useful not just to mathematicians, but also to physicists, computer scientists, and others who use diagrammatic reasoning. We have opted for a somewhat informal treatment of topological notions, and have omitted most proofs. Nevertheless, the exposition is sufficiently detailed to make it clear what is presently known, and to serve as a starting place for more in-depth study. Where possible, we provide pointers to more rigorous treatments in the literature. Where we include results that have only been proved in special cases, we indicate this in the form of caveats.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-08-23T23:53:43Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>Springer Lecture Notes in Physics 813, pp. 289-355, 2011</arxiv:journal_ref>
+    <author>
+      <name>Peter Selinger</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-642-12821-9_4</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-642-12821-9_4" title="doi"/>
+  </entry>
+</feed>

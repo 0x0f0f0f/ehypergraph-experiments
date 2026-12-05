@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2410.01421: https://export.arxiv.org/api/query?id_list=2410.01421 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2410.01421v1</id>
+    <title>Disconnection Rules are Complete for Chemical Reactions</title>
+    <updated>2024-10-02T11:11:22Z</updated>
+    <link href="https://arxiv.org/abs/2410.01421v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.01421v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We provide a category theoretical framework capturing two approaches to graph-based models of chemistry: formal reactions and disconnection rules. We model a translation from the latter to the former as a functor, which is faithful, and full up to isomorphism. This allows us to state, as our main result, that the disconnection rules are sound, complete and universal with respect to the reactions. Concretely, this means that every reaction can be decomposed into a sequence of disconnection rules in an essentially unique way. This provides a uniform way to store reaction data, and gives an algorithmic interface between (forward) reaction prediction and (backward) reaction search or retrosynthesis.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-02T11:11:22Z</published>
+    <arxiv:comment>22 pages, 6 figures. Extended version of an article to be published in the proceedings of ICTAC 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Ella Gale</name>
+    </author>
+    <author>
+      <name>Leo Lobski</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

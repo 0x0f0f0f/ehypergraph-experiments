@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2510.17494: https://export.arxiv.org/api/query?id_list=2510.17494 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2510.17494v1</id>
+    <title>A Judgmental Construction of Directed Type Theory</title>
+    <updated>2025-10-20T12:48:49Z</updated>
+    <link href="https://arxiv.org/abs/2510.17494v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.17494v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We reformulate recent advances in directed type theory--a type theory where the types have the structure of synthetic (higher) categories--as a logical calculus with multiple context 'zones', following the example of Pfenning and Davies. This allows us to have two kinds of variables--'neutral' and 'polar'--with different functoriality requirements. We focus on the lowest-dimension version of this theory (where types are synthetic preorders) and apply the logical language to articulate concepts from the theory of rewriting. We also take the occasion to develop the categorical semantics of dual-context systems, proposing a notion of dual CwF to serve as a common structural base for the model theories of such logics.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-20T12:48:49Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Jacob Neumann</name>
+    </author>
+  </entry>
+</feed>

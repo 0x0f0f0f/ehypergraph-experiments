@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1705.07442: https://export.arxiv.org/api/query?id_list=1705.07442 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1705.07442v5</id>
+    <title>A type theory for synthetic $\infty$-categories</title>
+    <updated>2023-06-08T11:25:43Z</updated>
+    <link href="https://arxiv.org/abs/1705.07442v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.07442v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose foundations for a synthetic theory of $(\infty,1)$-categories within homotopy type theory. We axiomatize a directed interval type, then define higher simplices from it and use them to probe the internal categorical structures of arbitrary types. We define Segal types, in which binary composites exist uniquely up to homotopy; this automatically ensures composition is coherently associative and unital at all dimensions. We define Rezk types, in which the categorical isomorphisms are additionally equivalent to the type-theoretic identities - a "local univalence" condition. And we define covariant fibrations, which are type families varying functorially over a Segal type, and prove a "dependent Yoneda lemma" that can be viewed as a directed form of the usual elimination rule for identity types. We conclude by studying homotopically correct adjunctions between Segal types, and showing that for a functor between Rezk types to have an adjoint is a mere proposition.
+  To make the bookkeeping in such proofs manageable, we use a three-layered type theory with shapes, whose contexts are extended by polytopes within directed cubes, which can be abstracted over using "extension types" that generalize the path-types of cubical type theory. In an appendix, we describe the motivating semantics in the Reedy model structure on bisimplicial sets, in which our Segal and Rezk types correspond to Segal spaces and complete Segal spaces.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-21T12:21:59Z</published>
+    <arxiv:comment>v2 has minor updates inspired by the 2017 Homotopy Type Theory MRC; v3 has improvements suggested by the referee; v4 is the final journal version with a more precise syntax for our type theory with shapes; v5 adds a paragraph at the end of section 2.1, fixes a typo in the statement of 4.1, and corrects the proof of 8.13, preserving the numberings of the published version</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>Higher Structures 1(1):147-224, 2017</arxiv:journal_ref>
+    <author>
+      <name>Emily Riehl</name>
+    </author>
+    <author>
+      <name>Michael Shulman</name>
+    </author>
+  </entry>
+</feed>

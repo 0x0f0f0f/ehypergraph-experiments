@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2606.22734: https://export.arxiv.org/api/query?id_list=2606.22734 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2606.22734v1</id>
+    <title>Lifting E-Graphs: A Function Isn't a Constant</title>
+    <updated>2026-06-22T00:26:29Z</updated>
+    <link href="https://arxiv.org/abs/2606.22734v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.22734v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Variables are quite subtle and easy to get wrong. An approach is described to support rigid $α$ canonical variables in an e-graph. The lifting e-graph has a baked-in notion of functional lifting combinator. It is implemented by fattening the usual integer identifiers with thinning bitvectors, lift-pulling smart constructors, and a special thinning-aware union find variation. The approach is inspired by slotted e-graphs and Co-de Bruijn syntax.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-22T00:26:29Z</published>
+    <arxiv:comment>Presented at EGRAPHS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Philip Zucker</name>
+    </author>
+  </entry>
+</feed>

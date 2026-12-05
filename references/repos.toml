@@ -1,0 +1,96 @@
+# Upstream repositories consulted by the notes in references/ (overlays: repos/<name>.md).
+#
+# `python3 scripts/fetch_references.py --repos` clones each into references/repos/<name>/
+# at `commit` (gitignored; not redistributed). `license` is the SPDX identifier of the
+# upstream LICENSE file at that commit ("NOASSERTION" = upstream ships no license).
+# Pins without a documented reason are the upstream HEAD on 2026-12-04.
+
+[alifib]
+url = "https://github.com/ahadziha/alifib"
+commit = "7b8790c0867dce66c4bf95ccc98ab5b9c94c93de"
+license = "MIT OR Apache-2.0"
+note = "Directed higher-categorical rewriting (Rust); matching and soundness reference for the matcher."
+
+[chyp]
+url = "https://github.com/akissinger/chyp"
+commit = "3d2848361e261b07a86daaacf70b2b4b018affcf"
+license = "Apache-2.0"
+note = "String-diagram theorem prover; convex DPOI matching; .chyp doctrine examples."
+
+[cslib]
+url = "https://github.com/leanprover/cslib"
+commit = "d0c137a2e65bb13d906be55bcde4fecaa7972c0b"
+license = "Apache-2.0"
+note = "Last main commit on Lean v4.30.0 (parent of the v4.31.0-rc1 bump); mathlib rev c5ea0035 matches mathlib4."
+
+[discopy]
+url = "https://github.com/discopy/discopy"
+commit = "c3d628cdfe2e2f5117199db613c2db8c3f57ac2c"
+license = "BSD-3-Clause"
+note = "Same commit as the discopy dependency pinned in pyproject.toml."
+
+[egg]
+url = "https://github.com/egraphs-good/egg"
+commit = "73975c9819efb4af2f3c6c1b44fa53f8c5742574"
+license = "MIT"
+note = "Reference e-graph library: rebuild, explanations, test suites."
+
+[egglog]
+url = "https://github.com/egraphs-good/egglog"
+commit = "d89bc58adc9b9a87a8f571c5b9ad75d686d226e6"
+license = "MIT"
+note = "Datalog + EqSat; free-join planner; target language of the carrier_egglog emitter."
+
+[foresight]
+url = "https://github.com/jonathanvdc/foresight"
+commit = "f3ea706df96f100cfcb451bcf9fd059c5f21b660"
+license = "Apache-2.0"
+note = "Parallel and customizable EqSat (Scala); Strategy DSL, concurrent union-find."
+
+[leaninteract]
+url = "https://github.com/augustepoiroux/LeanInteract"
+commit = "768e18ebcb5c7ec34d308768a785389eeac37798"
+license = "MIT"
+note = "Python interface to the Lean 4 REPL (the lean-interact package used by the optional live Lean check)."
+
+[llvmlite]
+url = "https://github.com/numba/llvmlite"
+commit = "a1b33d2c2dac939a6263c544afd46eb66189b740"
+license = "BSD-2-Clause"
+note = "Tag v0.47.0. Historical: grounded a retired matcher JIT that is not part of this repository."
+
+[mathlib4]
+url = "https://github.com/leanprover-community/mathlib4"
+commit = "c5ea00351c28e24afc9f0f84379aa41082b1188f"
+license = "Apache-2.0"
+note = "Tag v4.30.0, matching the root lean-toolchain. Large; clone only if needed."
+
+[polars]
+url = "https://github.com/pola-rs/polars"
+commit = "bb50785ef016b8eddbf5c637c9ee31761558aab8"
+license = "MIT"
+note = "Historical: hash-join internals consulted for a polars matcher in the predecessor prototype. Large."
+
+[pyzx]
+url = "https://github.com/zxcalc/pyzx"
+commit = "8f48f60eb607ef62dc70256e7d61f8bec4bab59a"
+license = "Apache-2.0"
+note = "ZX-calculus rewriting; spider fusion and Clifford simplification test cases."
+
+[quasar]
+url = "https://github.com/VeriGu/Quasar"
+commit = "89dfae50fe3507fa9f212e6780f5d52443afdd6c"
+license = "NOASSERTION"
+note = "Code artifact of the Quasar PLDI 2026 paper (archived as doi:10.5281/zenodo.19035846, concept DOI for all versions)."
+
+[rewalt]
+url = "https://github.com/ahadziha/rewalt"
+commit = "bae6d467b58372bb616d35f9f8dd0f2fd4a636c4"
+license = "BSD-3-Clause"
+note = "Diagrammatic sets / oriented graded posets in Python; predecessor of alifib."
+
+[yarrow-diagrams]
+url = "https://github.com/yarrow-id/diagrams"
+commit = "9cbd6537b76f3c27a48babd3224279c424ab6dc7"
+license = "MIT"
+note = "Reference implementation of Wilson & Zanasi, Data-Parallel Algorithms for String Diagrams."

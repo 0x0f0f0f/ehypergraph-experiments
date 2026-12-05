@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2209.03398: https://export.arxiv.org/api/query?id_list=2209.03398 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2209.03398v1</id>
+    <title>Small Proofs from Congruence Closure</title>
+    <updated>2022-09-07T18:06:36Z</updated>
+    <link href="https://arxiv.org/abs/2209.03398v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.03398v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Satisfiability Modulo Theory (SMT) solvers and equality saturation engines must generate proof certificates from e-graph-based congruence closure procedures to enable verification and conflict clause generation. Smaller proof certificates speed up these activities. Though the problem of generating proofs of minimal size is known to be NP-complete, existing proof minimization algorithms for congruence closure generate unnecessarily large proofs and introduce asymptotic overhead over the core congruence closure procedure. In this paper, we introduce an O(n^5) time algorithm which generates optimal proofs under a new relaxed "proof tree size" metric that directly bounds proof size. We then relax this approach further to a practical O(n \log(n)) greedy algorithm which generates small proofs with no asymptotic overhead. We implemented our techniques in the egg equality saturation toolkit, yielding the first certifying equality saturation engine. We show that our greedy approach in egg quickly generates substantially smaller proofs than the state-of-the-art Z3 SMT solver on a corpus of 3760 benchmarks.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-07T18:06:36Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Oliver Flatt</name>
+    </author>
+    <author>
+      <name>Samuel Coward</name>
+    </author>
+    <author>
+      <name>Max Willsey</name>
+    </author>
+    <author>
+      <name>Zachary Tatlock</name>
+    </author>
+    <author>
+      <name>Pavel Panchekha</name>
+    </author>
+  </entry>
+</feed>

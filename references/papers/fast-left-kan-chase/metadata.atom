@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2205.02425: https://export.arxiv.org/api/query?id_list=2205.02425 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2205.02425v1</id>
+    <title>Fast Left Kan Extensions Using The Chase</title>
+    <updated>2022-05-05T03:59:33Z</updated>
+    <link href="https://arxiv.org/abs/2205.02425v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.02425v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show how computation of left Kan extensions can be reduced to computation of free models of cartesian (finite-limit) theories. We discuss how the standard and parallel chase compute weakly free models of regular theories and free models of cartesian theories, and compare the concept of "free model" with a similar concept from database theory known as "universal model". We prove that, as algorithms for computing finite free models of cartesian theories, the standard and parallel chase are complete under fairness assumptions. Finally, we describe an optimized implementation of the parallel chase specialized to left Kan extensions that achieves an order of magnitude improvement in our performance benchmarks compared to the next fastest left Kan extension algorithm we are aware of.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-05T03:59:33Z</published>
+    <arxiv:comment>This paper is the subject of United States Letters Patent No. 11,256,672</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Joshua Meyers</name>
+    </author>
+    <author>
+      <name>David I. Spivak</name>
+    </author>
+    <author>
+      <name>Ryan Wisnesky</name>
+    </author>
+  </entry>
+</feed>

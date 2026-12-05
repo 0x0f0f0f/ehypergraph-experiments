@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2109.06049: https://export.arxiv.org/api/query?id_list=2109.06049 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2109.06049v2</id>
+    <title>String Diagram Rewrite Theory III: Confluence with and without Frobenius</title>
+    <updated>2022-04-18T12:09:10Z</updated>
+    <link href="https://arxiv.org/abs/2109.06049v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2109.06049v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we address the problem of proving confluence for string diagram rewriting, which was previously shown to be characterised combinatorically as double-pushout rewriting with interfaces (DPOI) on (labelled) hypergraphs. For standard DPO rewriting without interfaces, confluence for terminating rewrite systems is, in general, undecidable. Nevertheless, we show here that confluence for DPOI, and hence string diagram rewriting, is decidable. We apply this result to give effective procedures for deciding local confluence of symmetric monoidal theories with and without Frobenius structure by critical pair analysis. For the latter, we introduce the new notion of path joinability for critical pairs, which enables finitely many joins of a critical pair to be lifted to an arbitrary context in spite of the strong non-local constraints placed on rewriting in a generic symmetric monoidal theory.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-09-13T15:18:03Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Filippo Bonchi</name>
+    </author>
+    <author>
+      <name>Fabio Gadducci</name>
+    </author>
+    <author>
+      <name>Aleks Kissinger</name>
+    </author>
+    <author>
+      <name>Paweł Sobociński</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

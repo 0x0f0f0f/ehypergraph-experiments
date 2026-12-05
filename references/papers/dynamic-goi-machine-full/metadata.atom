@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1803.00427: https://export.arxiv.org/api/query?id_list=1803.00427 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1803.00427v3</id>
+    <title>The Dynamic Geometry of Interaction Machine: A Token-Guided Graph Rewriter</title>
+    <updated>2019-10-29T15:33:58Z</updated>
+    <link href="https://arxiv.org/abs/1803.00427v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1803.00427v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In implementing evaluation strategies of the lambda-calculus, both correctness and efficiency of implementation are valid concerns. While the notion of correctness is determined by the evaluation strategy, regarding efficiency there is a larger design space that can be explored, in particular the trade-off between space versus time efficiency. Aiming at a unified framework that would enable the study of this trade-off, we introduce an abstract machine, inspired by Girard's Geometry of Interaction (GoI), a machine combining token passing and graph rewriting. We show soundness and completeness of our abstract machine, called the \emph{Dynamic GoI Machine} (DGoIM), with respect to three evaluations: call-by-need, left-to-right call-by-value, and right-to-left call-by-value. Analysing time cost of its execution classifies the machine as ``efficient'' in Accattoli's taxonomy of abstract machines.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-02-28T17:12:49Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:1802.06495</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <arxiv:journal_ref>Logical Methods in Computer Science, Volume 15, Issue 4 (October 30, 2019) lmcs:4340</arxiv:journal_ref>
+    <author>
+      <name>Koko Muroya</name>
+    </author>
+    <author>
+      <name>Dan R. Ghica</name>
+    </author>
+    <arxiv:doi>10.23638/LMCS-15(4:7)2019</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.23638/LMCS-15(4:7)2019" title="doi"/>
+  </entry>
+</feed>

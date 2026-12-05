@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2505.00807: https://export.arxiv.org/api/query?id_list=2505.00807 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2505.00807v2</id>
+    <title>Categorical E-Graphs for Lambda Calculi</title>
+    <updated>2026-06-25T10:41:18Z</updated>
+    <link href="https://arxiv.org/abs/2505.00807v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.00807v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Equality saturation, a technique for program optimisation and reasoning, has gained attention due to the resurgence of equality graphs (e-graphs). E-graphs represent equivalence classes of terms under rewrite rules, enabling simultaneous rewriting across a family of terms. However, they struggle in domains like $λ$-calculus that involve variable binding, due to a lack of native support for bindings. Building on recent work interpreting e-graphs categorically as morphisms in semilattice-enriched symmetric monoidal categories, we extend this framework to closed symmetric monoidal categories to handle bindings. We provide a concrete combinatorial representation using hierarchical hypergraphs and introduce a corresponding double-pushout (DPO) rewriting mechanism. Finally, we establish the equivalence of term rewriting and DPO rewriting, with the key property that the combinatorial representation absorbs the equations of the symmetric monoidal category.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-01T19:08:22Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Aleksei Tiurin</name>
+    </author>
+    <author>
+      <name>Dan R. Ghica</name>
+    </author>
+    <author>
+      <name>Nick Hu</name>
+    </author>
+  </entry>
+</feed>

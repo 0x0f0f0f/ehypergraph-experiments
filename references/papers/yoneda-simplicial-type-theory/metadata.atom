@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2501.13229: https://export.arxiv.org/api/query?id_list=2501.13229 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2501.13229v4</id>
+    <title>The Yoneda embedding in simplicial type theory</title>
+    <updated>2026-11-06T09:21:22Z</updated>
+    <link href="https://arxiv.org/abs/2501.13229v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.13229v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Riehl and Shulman introduced simplicial type theory (STT), a variant of homotopy type theory which aimed to study not just homotopy theory, but its fusion with category theory: $(\infty,1)$-category theory. While notoriously technical, manipulating $\infty$-categories in simplicial type theory is often easier than working with ordinary categories, with the type theory handling infinite stacks of coherences in the background. We capitalize on recent work by Gratzer et al. defining the $(\infty,1)$-category of $\infty$-groupoids in STT to define presheaf categories within STT and systematically develop their theory. In particular, we construct the Yoneda embedding, prove the universal property of presheaf categories, refine the theory of adjunctions in STT, introduce the theory of Kan extensions, and prove Quillen's Theorem A.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-22T21:28:14Z</published>
+    <arxiv:comment>Submitted to LMCS. Revised according to first round of feedback</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Daniel Gratzer</name>
+    </author>
+    <author>
+      <name>Jonathan Weinberger</name>
+    </author>
+    <author>
+      <name>Ulrik Buchholtz</name>
+    </author>
+  </entry>
+</feed>

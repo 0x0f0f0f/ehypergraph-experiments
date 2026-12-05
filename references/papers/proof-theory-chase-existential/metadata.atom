@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2306.02521: https://export.arxiv.org/api/query?id_list=2306.02521 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2306.02521v1</id>
+    <title>Connecting Proof Theory and Knowledge Representation: Sequent Calculi and the Chase with Existential Rules</title>
+    <updated>2023-06-05T01:10:23Z</updated>
+    <link href="https://arxiv.org/abs/2306.02521v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.02521v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chase algorithms are indispensable in the domain of knowledge base querying, which enable the extraction of implicit knowledge from a given database via applications of rules from a given ontology. Such algorithms have proved beneficial in identifying logical languages which admit decidable query entailment. Within the discipline of proof theory, sequent calculi have been used to write and design proof-search algorithms to identify decidable classes of logics. In this paper, we show that the chase mechanism in the context of existential rules is in essence the same as proof-search in an extension of Gentzen's sequent calculus for first-order logic. Moreover, we show that proof-search generates universal models of knowledge bases, a feature also exhibited by the chase. Thus, we formally connect a central tool for establishing decidability proof-theoretically with a central decidability tool in the context of knowledge representation.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-05T01:10:23Z</published>
+    <arxiv:comment>Appended version of paper accepted to KR 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Tim S. Lyon</name>
+    </author>
+    <author>
+      <name>Piotr Ostropolski-Nalewaja</name>
+    </author>
+  </entry>
+</feed>

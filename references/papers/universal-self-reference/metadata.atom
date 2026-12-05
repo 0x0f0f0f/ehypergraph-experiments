@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for math/0305282: https://export.arxiv.org/api/query?id_list=math/0305282 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/math/0305282v1</id>
+    <title>A Universal Approach to Self-Referential Paradoxes, Incompleteness and Fixed Points</title>
+    <updated>2003-05-19T22:50:52Z</updated>
+    <link href="https://arxiv.org/abs/math/0305282v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0305282v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Following F. William Lawvere, we show that many self-referential paradoxes, incompleteness theorems and fixed point theorems fall out of the same simple scheme. We demonstrate these similarities by showing how this simple scheme encompasses the semantic paradoxes, and how they arise as diagonal arguments and fixed point theorems in logic, computability theory, complexity theory and formal language theory.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-05-19T22:50:52Z</published>
+    <arxiv:primary_category term="math.LO"/>
+    <arxiv:journal_ref>The Bulletin of Symbolic Logic, Vol 9, 2003, NUMBER = 3, PAGES = 362--386</arxiv:journal_ref>
+    <author>
+      <name>Noson S. Yanofsky</name>
+    </author>
+    <arxiv:doi>10.2178/bsl/1058448677</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2178/bsl/1058448677" title="doi"/>
+  </entry>
+</feed>

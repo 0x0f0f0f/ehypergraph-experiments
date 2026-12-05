@@ -1,0 +1,1 @@
+https://pldi26.sigplan.org/details/egraphs-2026-papers/2/CERES-Making-Equality-Saturation-Memory-Scalable

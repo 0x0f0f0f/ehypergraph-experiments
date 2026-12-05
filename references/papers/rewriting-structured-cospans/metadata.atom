@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2001.09029: https://export.arxiv.org/api/query?id_list=2001.09029 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2001.09029v3</id>
+    <title>Rewriting Structured Cospans</title>
+    <updated>2026-04-02T18:33:31Z</updated>
+    <link href="https://arxiv.org/abs/2001.09029v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2001.09029v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a theory of rewriting for structured cospans in order to extend compositional methods for modeling open networks. First, we introduce a category whose objects are structured cospans, and establish conditions under which it is adhesive or a topos. These results guarantee that double pushout rewriting can be applied in this setting. We then define structured cospan grammars and construct their associated languages via a 2-categorical framework, capturing both network composition and rewrite dynamics. As an application, we show that for graphs, hypergraphs, Petri nets, and their typed variants, any grammar induces the same language as its corresponding discrete grammar. This equivalence enables an inductive characterization of rewriting, thereby generalizing classical results from graph transformation to a broader class of categorical models.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.FL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-01-24T14:26:24Z</published>
+    <arxiv:comment>Version accepted by MSCS</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>Math. Struct. Comp. Sci. 36 (2026) e28</arxiv:journal_ref>
+    <author>
+      <name>Daniel Cicala</name>
+    </author>
+    <arxiv:doi>10.1017/S0960129526100668</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1017/S0960129526100668" title="doi"/>
+  </entry>
+</feed>

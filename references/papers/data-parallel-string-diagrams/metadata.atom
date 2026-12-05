@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2305.01041: https://export.arxiv.org/api/query?id_list=2305.01041 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2305.01041v1</id>
+    <title>Data-Parallel Algorithms for String Diagrams</title>
+    <updated>2023-05-01T19:02:20Z</updated>
+    <link href="https://arxiv.org/abs/2305.01041v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.01041v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We give parallel algorithms for string diagrams represented as structured cospans of ACSets. Specifically, we give linear (sequential) and logarithmic (parallel) time algorithms for composition, tensor product, construction of diagrams from arbitrary $Σ$-terms, and application of functors to diagrams. Our datastructure can represent morphisms of both the free symmetric monoidal category over an arbitrary signature as well as those with a chosen Special Frobenius structure. We show how this additional (hypergraph) structure can be used to map diagrams to diagrams of optics. This leads to a case study in which we define an algorithm for efficiently computing symbolic representations of gradient-based learners based on reverse derivatives. The work we present here is intended to be useful as a general purpose datastructure. Implementation requires only integer arrays and well-known algorithms, and is data-parallel by constuction. We therefore expect it to be applicable to a wide variety of settings, including embedded and parallel hardware and low-level languages.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-01T19:02:20Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Paul Wilson</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

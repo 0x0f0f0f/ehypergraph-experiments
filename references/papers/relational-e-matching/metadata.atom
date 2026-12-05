@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2108.02290: https://export.arxiv.org/api/query?id_list=2108.02290 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2108.02290v2</id>
+    <title>Relational E-Matching</title>
+    <updated>2022-01-05T21:21:44Z</updated>
+    <link href="https://arxiv.org/abs/2108.02290v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.02290v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a new approach to e-matching based on relational join; in particular, we apply recent database query execution techniques to guarantee worst-case optimal run time. Compared to the conventional backtracking approach that always searches the e-graph "top down", our new relational e-matching approach can better exploit pattern structure by searching the e-graph according to an optimized query plan. We also establish the first data complexity result for e-matching, bounding run time as a function of the e-graph size and output size. We prototyped and evaluated our technique in the state-of-the-art egg e-graph framework. Compared to a conventional baseline, relational e-matching is simpler to implement and orders of magnitude faster in practice.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-04T21:23:28Z</published>
+    <arxiv:comment>POPL 2022</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Yihong Zhang</name>
+    </author>
+    <author>
+      <name>Yisu Remy Wang</name>
+    </author>
+    <author>
+      <name>Max Willsey</name>
+    </author>
+    <author>
+      <name>Zachary Tatlock</name>
+    </author>
+  </entry>
+</feed>

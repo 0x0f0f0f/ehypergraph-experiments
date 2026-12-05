@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2408.17042: https://export.arxiv.org/api/query?id_list=2408.17042 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2408.17042v2</id>
+    <title>E-Graphs as Circuits, and Optimal Extraction via Treewidth</title>
+    <updated>2024-11-14T09:25:51Z</updated>
+    <link href="https://arxiv.org/abs/2408.17042v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.17042v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We demonstrate a new connection between e-graphs and Boolean circuits. This allows us to adapt existing literature on circuits to easily arrive at an algorithm for optimal e-graph extraction, parameterized by treewidth, which runs in $2^{O(w^2)}\text{poly}(w, n)$ time, where $w$ is the treewidth of the e-graph. Additionally, we show how the circuit view of e-graphs allows us to apply powerful simplification techniques, and we analyze a dataset of e-graphs to show that these techniques can reduce e-graph size and treewidth by 40-80% in many cases. While the core parameterized algorithm may be adapted to work directly on e-graphs, the primary value of the circuit view is in allowing the transfer of ideas from the well-established field of circuits to e-graphs.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-30T06:47:32Z</published>
+    <arxiv:comment>Edits for clarity, additional references, and grant support information</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Glenn Sun</name>
+    </author>
+    <author>
+      <name>Yihong Zhang</name>
+    </author>
+    <author>
+      <name>Haobin Ni</name>
+    </author>
+  </entry>
+</feed>

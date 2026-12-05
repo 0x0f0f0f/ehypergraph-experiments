@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2106.03906: https://export.arxiv.org/api/query?id_list=2106.03906 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2106.03906v1</id>
+    <title>Learning to Guide a Saturation-Based Theorem Prover</title>
+    <updated>2021-06-07T18:35:57Z</updated>
+    <link href="https://arxiv.org/abs/2106.03906v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.03906v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Traditional automated theorem provers have relied on manually tuned heuristics to guide how they perform proof search. Recently, however, there has been a surge of interest in the design of learning mechanisms that can be integrated into theorem provers to improve their performance automatically. In this work, we introduce TRAIL, a deep learning-based approach to theorem proving that characterizes core elements of saturation-based theorem proving within a neural framework. TRAIL leverages (a) an effective graph neural network for representing logical formulas, (b) a novel neural representation of the state of a saturation-based theorem prover in terms of processed clauses and available actions, and (c) a novel representation of the inference selection process as an attention-based action policy. We show through a systematic analysis that these components allow TRAIL to significantly outperform previous reinforcement learning-based theorem provers on two standard benchmark datasets (up to 36% more theorems proved). In addition, to the best of our knowledge, TRAIL is the first reinforcement learning-based approach to exceed the performance of a state-of-the-art traditional theorem prover on a standard theorem proving benchmark (solving up to 17% more problems).</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-07T18:35:57Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ibrahim Abdelaziz</name>
+    </author>
+    <author>
+      <name>Maxwell Crouse</name>
+    </author>
+    <author>
+      <name>Bassem Makni</name>
+    </author>
+    <author>
+      <name>Vernon Austil</name>
+    </author>
+    <author>
+      <name>Cristina Cornelio</name>
+    </author>
+    <author>
+      <name>Shajith Ikbal</name>
+    </author>
+    <author>
+      <name>Pavan Kapanipathi</name>
+    </author>
+    <author>
+      <name>Ndivhuwo Makondo</name>
+    </author>
+    <author>
+      <name>Kavitha Srinivas</name>
+    </author>
+    <author>
+      <name>Michael Witbrock</name>
+    </author>
+    <author>
+      <name>Achille Fokoue</name>
+    </author>
+  </entry>
+</feed>

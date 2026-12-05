@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1804.07626: https://export.arxiv.org/api/query?id_list=1804.07626 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1804.07626v1</id>
+    <title>Graphical Conjunctive Queries</title>
+    <updated>2018-04-20T14:05:10Z</updated>
+    <link href="https://arxiv.org/abs/1804.07626v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1804.07626v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Calculus of Conjunctive Queries (CCQ) has foundational status in database theory. A celebrated theorem of Chandra and Merlin states that CCQ query inclusion is decidable. Its proof transforms logical formulas to graphs: each query has a natural model - a kind of graph - and query inclusion reduces to the existence of a graph homomorphism between natural models.
+  We introduce the diagrammatic language Graphical Conjunctive Queries (GCQ) and show that it has the same expressivity as CCQ. GCQ terms are string diagrams, and their algebraic structure allows us to derive a sound and complete axiomatisation of query inclusion, which turns out to be exactly Carboni and Walters' notion of cartesian bicategory of relations. Our completeness proof exploits the combinatorial nature of string diagrams as (certain cospans of) hypergraphs: Chandra and Merlin's insights inspire a theorem that relates such cospans with spans. Completeness and decidability of the (in)equational theory of GCQ follow as a corollary. Categorically speaking, our contribution is a model-theoretic completeness theorem of free cartesian bicategories (on a relational signature) for the category of sets and relations.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-04-20T14:05:10Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Filippo Bonchi</name>
+    </author>
+    <author>
+      <name>Jens Seeber</name>
+    </author>
+    <author>
+      <name>Pawel Sobocinski</name>
+    </author>
+  </entry>
+</feed>

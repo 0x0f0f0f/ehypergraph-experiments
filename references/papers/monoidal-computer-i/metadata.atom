@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1208.5205: https://export.arxiv.org/api/query?id_list=1208.5205 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1208.5205v2</id>
+    <title>Monoidal computer I: Basic computability by string diagrams</title>
+    <updated>2012-12-29T13:07:13Z</updated>
+    <link href="https://arxiv.org/abs/1208.5205v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1208.5205v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a new model of computation, described in terms of monoidal categories. It conforms the Church-Turing Thesis, and captures the same computable functions as the standard models. It provides a succinct categorical interface to most of them, free of their diverse implementation details, using the ideas and structures that in the meantime emerged from research in semantics of computation and programming. The salient feature of the language of monoidal categories is that it is supported by a sound and complete graphical formalism, string diagrams, which provide a concrete and intuitive interface for abstract reasoning about computation. The original motivation and the ultimate goal of this effort is to provide a convenient high level programming language for a theory of computational resources, such as one-way functions, and trapdoor functions, by adopting the methods for hiding the low level implementation details that emerged from practice. In the present paper, we make a first step towards this ambitious goal, and sketch a path to reach it. This path is pursued in three sequel papers, that are in preparation.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-08-26T08:47:16Z</published>
+    <arxiv:comment>37 pages, 47 figures, Oxford Workshop on Resources in Security, July 2012; in this version: fixed typos, added a sentence to the abstract; accepted for publication in Information and Computation</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <arxiv:journal_ref>Information and Computation (2013)</arxiv:journal_ref>
+    <author>
+      <name>Dusko Pavlovic</name>
+    </author>
+  </entry>
+</feed>

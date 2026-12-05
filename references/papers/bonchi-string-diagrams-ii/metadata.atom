@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2104.14686: https://export.arxiv.org/api/query?id_list=2104.14686 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2104.14686v2</id>
+    <title>String Diagram Rewrite Theory II: Rewriting with Symmetric Monoidal Structure</title>
+    <updated>2022-09-14T20:52:32Z</updated>
+    <link href="https://arxiv.org/abs/2104.14686v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.14686v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symmetric monoidal theories (SMTs) generalise algebraic theories in a way that make them suitable to express resource-sensitive systems, in which variables cannot be copied or discarded at will.
+  In SMTs, traditional tree-like terms are replaced by string diagrams, topological entities that can be intuitively thoughts as diagrams of wires and boxes. Recently, string diagrams have become increasingly popular as a graphical syntax to reason about computational models across diverse fields, including programming language semantics, circuit theory, quantum mechanics, linguistics, and control theory. In applications, it is often convenient to implement the equations appearing in SMTs as rewriting rules. This poses the challenge of extending the traditional theory of term rewriting, which has been developed for algebraic theories, to string diagrams.
+  In this paper, we develop a mathematical theory of string diagram rewriting for SMTs. Our approach exploits the correspondence between string diagram rewriting and double pushout (DPO) rewriting of certain graphs, introduced in the first paper of this series. Such a correspondence is only sound when the SMT includes a Frobenius algebra structure. In the present work, we show how an analogous correspondence may be established for arbitrary SMTs, once an appropriate notion of DPO rewriting (which we call convex) is identified.
+  As proof of concept, we use our approach to show termination of two SMTs of interest: Frobenius semi-algebras and bialgebras.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-29T22:39:54Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Filippo Bonchi</name>
+    </author>
+    <author>
+      <name>Fabio Gadducci</name>
+    </author>
+    <author>
+      <name>Aleks Kissinger</name>
+    </author>
+    <author>
+      <name>Pawel Sobocinski</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

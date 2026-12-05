@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2503.13678: https://export.arxiv.org/api/query?id_list=2503.13678 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2503.13678v2</id>
+    <title>EGGs are adhesive!</title>
+    <updated>2025-05-27T05:58:08Z</updated>
+    <link href="https://arxiv.org/abs/2503.13678v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.13678v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The use of rewriting-based visual formalisms is on the rise. In the formal methods community, this is due also to the introduction of adhesive categories, where most properties of classical approaches to graph transformation, such as those on parallelism and confluence, can be rephrased and proved in a general and uniform way.E-graphs (EGGs) are a formalism for program optimisation via an efficient implementation of equality saturation. In short, EGGs can be defined as (acyclic) term graphs with an additional notion of equivalence on nodes that is closed under the operators of the signature. Instead of replacing the components of a program, the optimisation step is performed by adding new components and linking them to the existing ones via an equivalence relation, until an optimal program is reached. This work describes EGGs via adhesive categories. Besides the benefits in itself of a formal presentation, which renders the properties of the data structure precise, the description of the addition of equivalent program components using standard graph transformation tools offers the advantages of the adhesive framework in modelling, for example, concurrent updates.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-17T19:32:02Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Roberto Biondo</name>
+    </author>
+    <author>
+      <name>Davide Castelnovo</name>
+    </author>
+    <author>
+      <name>Fabio Gadducci</name>
+    </author>
+  </entry>
+</feed>

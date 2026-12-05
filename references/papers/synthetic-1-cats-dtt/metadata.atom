@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2410.19520: https://export.arxiv.org/api/query?id_list=2410.19520 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2410.19520v1</id>
+    <title>Synthetic 1-Categories in Directed Type Theory</title>
+    <updated>2024-10-25T12:43:03Z</updated>
+    <link href="https://arxiv.org/abs/2410.19520v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.19520v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The field of directed type theory seeks to design type theories capable of reasoning synthetically about (higher) categories, by generalizing the symmetric identity types of Martin-Löf Type Theory to asymmetric hom-types. We articulate the directed type theory of the category model, with appropriate modalities for keeping track of variances and a powerful directed-J rule capable of proving results about arbitrary terms of hom-types; we put this rule to use in making several constructions in synthetic 1-category theory. Because this theory is expressed entirely in terms of generalized algebraic theories, we know automatically that this directed type theory admits a syntax model and is the first step towards directed higher observational type theory.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-25T12:43:03Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Thorsten Altenkirch</name>
+    </author>
+    <author>
+      <name>Jacob Neumann</name>
+    </author>
+    <arxiv:doi>10.4230/LIPIcs.TYPES.2024.7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4230/LIPIcs.TYPES.2024.7" title="doi"/>
+  </entry>
+</feed>

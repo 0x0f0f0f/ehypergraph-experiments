@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1903.05848: https://export.arxiv.org/api/query?id_list=1903.05848 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1903.05848v1</id>
+    <title>Syntactic approaches to opetopes</title>
+    <updated>2019-03-14T08:06:54Z</updated>
+    <link href="https://arxiv.org/abs/1903.05848v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1903.05848v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Opetopes are algebraic descriptions of shapes corresponding to compositions in higher dimensions. As such, they offer an approach to higher-dimensional algebraic structures, and in particular, to the definition of weak $ω$-categories, which was the original motivation for their introduction by Baez and Dolan. They are classically defined inductively (as free operads in Leinster's approach, or as zoom complexes in the formalism of Kock et al.), using abstract constructions making them difficult to manipulate with a computer. In this paper, we present two purely syntactic descriptions of opetopes as sequent calculi, the first using variables to implement the compositional nature of opetopes, the second using a calculus of higher addresses. We prove that well-typed sequents in both systems are in bijection with opetopes as defined in the more traditional approaches. Additionally, we propose three variants to describe opetopic sets. We expect that the resulting structures can serve as natural foundations for mechanized tools based on opetopes.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-03-14T08:06:54Z</published>
+    <arxiv:comment>76 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Pierre-Louis Curien</name>
+    </author>
+    <author>
+      <name>Cédric Ho Thanh</name>
+    </author>
+    <author>
+      <name>Samuel Mimram</name>
+    </author>
+  </entry>
+</feed>

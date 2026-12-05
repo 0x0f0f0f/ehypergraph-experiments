@@ -1,0 +1,1 @@
+https://pldi26.sigplan.org/details/egraphs-2026-papers/15/A-Joint-Approach-to-Instruction-Scheduling-and-Algebraic-Rewriting-with-E-Graphs

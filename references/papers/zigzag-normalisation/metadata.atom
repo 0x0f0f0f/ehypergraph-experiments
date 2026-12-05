@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2205.08952: https://export.arxiv.org/api/query?id_list=2205.08952 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2205.08952v1</id>
+    <title>Zigzag normalisation for associative $n$-categories</title>
+    <updated>2022-05-18T14:28:37Z</updated>
+    <link href="https://arxiv.org/abs/2205.08952v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.08952v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The theory of associative $n$-categories has recently been proposed as a strictly associative and unital approach to higher category theory. As a foundation for a proof assistant, this is potentially attractive, since it has the potential to allow simple formal proofs of complex high-dimensional algebraic phenomena. However, the theory relies on an implicit term normalisation procedure to recognize correct composites, with no recursive method available for computing it.
+  Here we describe a new approach to term normalisation in associative $n$-categories, based on the categorical zigzag construction. This radically simplifies the theory, and yields a recursive algorithm for normalisation, which we prove is correct. Our use of categorical lifting properties allows us to give efficient proofs of our results. This normalisation algorithm forms a core component of the proof assistant homotopy.io, and we illustrate our scheme with worked examples.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-18T14:28:37Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <arxiv:journal_ref>Proceedings of the Thirty-Seventh Annual ACM/IEEE Symposium on Logic in Computer Science (LICS 2022)</arxiv:journal_ref>
+    <author>
+      <name>Lukas Heidemann</name>
+    </author>
+    <author>
+      <name>David Reutter</name>
+    </author>
+    <author>
+      <name>Jamie Vicary</name>
+    </author>
+    <arxiv:doi>10.1145/3531130.3533352</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3531130.3533352" title="doi"/>
+  </entry>
+</feed>

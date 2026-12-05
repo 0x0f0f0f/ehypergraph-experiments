@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2208.03817: https://export.arxiv.org/api/query?id_list=2208.03817 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2208.03817v4</id>
+    <title>Programs as Diagrams: From Categorical Computability to Computable Categories</title>
+    <updated>2023-03-28T05:15:59Z</updated>
+    <link href="https://arxiv.org/abs/2208.03817v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.03817v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This is a draft of the textbook/monograph that presents computability theory using string diagrams. The introductory chapters have been taught as graduate and undergraduate courses and evolved through 8 years of lecture notes. The later chapters contain new ideas and results about categorical computability and some first steps into computable category theory. The underlying categorical view of computation is based on monoidal categories with program evaluators, called *monoidal computers*. This categorical structure can be viewed as a single-instruction diagrammatic programming language called Run, whose only instruction is called RUN. This version: improved text, moved the final chapter to the next volume. (The final version will continue lots of exercises and workouts, but already this version has severely degraded graphics to meet the size bounds.)</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-07T21:04:22Z</published>
+    <arxiv:comment>150 pages, 81 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Dusko Pavlovic</name>
+    </author>
+  </entry>
+</feed>

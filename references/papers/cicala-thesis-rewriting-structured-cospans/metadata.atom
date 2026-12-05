@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1906.05443: https://export.arxiv.org/api/query?id_list=1906.05443 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1906.05443v1</id>
+    <title>Rewriting Structured Cospans: A Syntax For Open Systems</title>
+    <updated>2019-06-13T01:19:53Z</updated>
+    <link href="https://arxiv.org/abs/1906.05443v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1906.05443v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The concept of a system has proliferated through natural and social sciences. While myriad theories of systems exist, there is no mathematical general theory of systems. In this thesis, we take a first step towards formulating such a theory. Our focus is on developing a syntax for compositional systems equipped with a rewriting theory. We pull from category theory and linguistics to accomplish this. The basic syntactical unit is a structured cospan and rewriting is introduced via the double pushout method. Two versions of rewriting are proposed: one that tracks intermediate steps and another disregards them. Benefits and drawbacks of both versions are discussed. We apply our results to the decomposition of closed systems, obtaining a structurally inductive viewpoint of rewriting such systems.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-06-13T01:19:53Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Daniel Cicala</name>
+    </author>
+  </entry>
+</feed>

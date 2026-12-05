@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2504.14340: https://export.arxiv.org/api/query?id_list=2504.14340 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2504.14340v1</id>
+    <title>Omelets Need Onions: E-graphs Modulo Theories via Bottom-up E-matching</title>
+    <updated>2025-04-19T16:15:11Z</updated>
+    <link href="https://arxiv.org/abs/2504.14340v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.14340v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>E-graphs are a data structure for equational reasoning and optimization over ground terms. One of the benefits of e-graph rewriting is that it can declaratively handle useful but difficult to orient identities like associativity and commutativity (AC) in a generic way. However, using these generic mechanisms is more computationally expensive than using bespoke routines on terms containing sets, multi-sets, linear expressions, polynomials, and binders. A natural question arises: How can one combine the generic capabilities of e-graph rewriting with these specialized theories. This paper discusses a pragmatic approach to this e-graphs modulo theories (EMT) question using two key ideas: bottom-up e-matching and semantic e-ids.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-19T16:15:11Z</published>
+    <arxiv:comment>Submitted to EGRAPHS 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Philip Zucker</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["ehyp"]
+
+[project]
+name = "e-hyp-engine"
+version = "0.1.0"
+description = "Experimental equality saturation and string-diagram rewriting on one e-hypergraph carrier."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alessandro Cheli" }]
+requires-python = ">=3.14"
+# Runtime deps follow the module layering (see ARCHITECTURE.md):
+#   core      -> numpy, numba            (no discopy)
+#   rewrite   -> discopy                 (lazy imports of core/functors)
+#   theories  -> discopy, rewrite
+#   functors  -> core, rewrite, theories, discopy
+# discopy is pinned to a git commit; uv.lock is committed for reproducible installs.
+dependencies = [
+    "numpy>=1.24",
+    "numba>=0.65.1",
+    "discopy @ git+https://github.com/discopy/discopy@c3d628cdfe2e2f5117199db613c2db8c3f57ac2c",
+]
+
+[project.urls]
+Repository = "https://github.com/0x0f0f0f/ehypergraph-experiments"
+
+[project.optional-dependencies]
+# Integration tests are marimo notebooks (docs = tests); unit tests are plain pytest.
+test = [
+    "pytest>=7",
+    "marimo>=0.23.9",
+]
+# Lean 4 / mathlib4 export check (functors/carrier_as_proof_lean, experimental).
+# lean-interact is a soft dep imported only when EHYP_LEAN_LIVE=1; scripts/setup_lean.sh
+# installs the toolchain pinned by the root `lean-toolchain` (see docs/SETUP.md).
+lean = ["lean-interact>=0.11"]
+
+# External rewrite engines (egg, egglog, foresight) are not Python deps. Only an egglog
+# source emitter exists; it shells out to an installed `egglog` binary
+# (e.g. `cargo install egglog`). Never add the engines here, even as extras.
+
+[tool.pytest.ini_options]
+# Unit tests use ``test_*.py``; integration notebooks use plain ``<category>.py``
+# per ``ARCHITECTURE.md §8a`` (one notebook per doctrine/functor/etc). Collect
+# both; helper modules (``_*.py``) are excluded via per-dir conftests.
+python_files = ["test_*.py", "0[0-9]_*.py", "*.py"]
+python_functions = ["test_*"]
+testpaths = ["tests"]
+markers = [
+    "slow: deselect with '-m \"not slow\"' (default)",
+]
+addopts = "-m 'not slow' --ignore-glob=tests/_templates/integration_notebook.py"
+filterwarnings = [
+    # ARCHITECTURE.md §8a requires `test_*` functions in notebooks to return their
+    # result so cells can reuse them — pytest's default warning conflicts with §8a.
+    "ignore:.*should return None.*:pytest.PytestReturnNotNoneWarning",
+]
+
+[dependency-groups]
+dev = [
+    "ipython>=9",
+    "ruff>=0.15.16",
+]

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2305.06938: https://export.arxiv.org/api/query?id_list=2305.06938 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2305.06938v2</id>
+    <title>A layout algorithm for higher-dimensional string diagrams</title>
+    <updated>2024-02-20T17:24:32Z</updated>
+    <link href="https://arxiv.org/abs/2305.06938v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.06938v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The algebraic zigzag construction has recently been introduced as a combinatorial foundation for a higher dimensional notion of string diagram. For use in a proof assistant, a layout algorithm is required to determine the optimal rendering coordinates, across multiple projection schemes including 2D, 3D, and 4D. For construction of these layouts, a key requirement is to determine the linear constraints which the geometrical elements must satisfy in each dimension. Here we introduce a new categorical tool called injectification, which lifts a functorial factorization system on a category to diagrams over that category, and we show that implementing this recursively in the category of finite posets allows us to systematically generate the necessary constraints. These ideas have been implemented as the layout engine of the proof assistant homotopy.io, enabling attractive and practical visualisations of complex higher categorical objects.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-11T16:15:54Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Calin Tataru</name>
+    </author>
+    <author>
+      <name>Jamie Vicary</name>
+    </author>
+  </entry>
+</feed>

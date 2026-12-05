@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2603.09433: https://export.arxiv.org/api/query?id_list=2603.09433 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2603.09433v1</id>
+    <title>A Critical Pair Enumeration Algorithm for String Diagram Rewriting</title>
+    <updated>2026-03-10T09:45:04Z</updated>
+    <link href="https://arxiv.org/abs/2603.09433v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.09433v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Critical pair analysis provides a convenient and computable criterion of confluence, which is a fundamental property in rewriting theory, for a wide variety of rewriting systems. Bonchi et al. showed validity of critical pair analysis for rewriting on string diagrams in symmetric monoidal categories. This work aims at automation of critical pair analysis for string diagram rewriting, and develops an algorithm that implements the core part of critical pair analysis. The algorithm enumerates all critical pairs of a given left-connected string diagram rewriting system, and it can be realised by concrete manipulation of hypergraphs. We prove correctness and exhaustiveness of the algorithm, for string diagrams in symmetric monoidal categories without a Frobenius structure.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-10T09:45:04Z</published>
+    <arxiv:comment>In Proceedings ACT 2025, arXiv:2603.07595</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>EPTCS 442, 2026, pp. 91-105</arxiv:journal_ref>
+    <author>
+      <name>Anna Matsui</name>
+      <arxiv:affiliation>Johns Hopkins University, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Innocent Obi</name>
+      <arxiv:affiliation>University of Washington, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Guillaume Sabbagh</name>
+      <arxiv:affiliation>University of Technology of Compiègne, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Leo Torres</name>
+      <arxiv:affiliation>Universidad Nacional de Còrdoba, Argentina</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Diana Kessler</name>
+      <arxiv:affiliation>Tallinn University of Technology, Estonia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Juan F. Meleiro</name>
+      <arxiv:affiliation>University of São Paulo, Brazil</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Koko Muroya</name>
+      <arxiv:affiliation>National Institute of Informatics, Japan and Ochanomizu University, Japan</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.4204/EPTCS.442.7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4204/EPTCS.442.7" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2001.05778: https://export.arxiv.org/api/query?id_list=2001.05778 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2001.05778v1</id>
+    <title>Aspects of categorical recursion theory</title>
+    <updated>2020-01-16T13:06:20Z</updated>
+    <link href="https://arxiv.org/abs/2001.05778v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2001.05778v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a survey of some developments in the general area of category-theoretic approaches to the theory of computation, with a focus on topics and ideas particularly close to the interests of Jim Lambek.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-01-16T13:06:20Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Pieter Hofstra</name>
+    </author>
+    <author>
+      <name>Philip Scott</name>
+    </author>
+  </entry>
+</feed>

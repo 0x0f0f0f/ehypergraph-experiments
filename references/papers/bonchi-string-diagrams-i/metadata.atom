@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2012.01847: https://export.arxiv.org/api/query?id_list=2012.01847 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2012.01847v2</id>
+    <title>String Diagram Rewrite Theory I: Rewriting with Frobenius Structure</title>
+    <updated>2022-02-03T18:25:37Z</updated>
+    <link href="https://arxiv.org/abs/2012.01847v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2012.01847v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>String diagrams are a powerful and intuitive graphical syntax, originated in the study of symmetric monoidal categories. In the last few years, they have found application in the modelling of various computational structures, in fields as diverse as Computer Science, Physics, Control Theory, Linguistics, and Biology.
+  In many such proposals, the transformations of the described systems are modelled as rewrite rules of diagrams. These developments demand a mathematical foundation for string diagram rewriting: whereas rewrite theory for terms is well-understood, the two-dimensional nature of string diagrams poses additional challenges.
+  This work systematises and expands a series of recent conference papers laying down such foundation. As first step, we focus on the case of rewrite systems for string diagrammatic theories which feature a Frobenius algebra. This situation ubiquitously appear in various approaches: for instance, in the algebraic semantics of linear dynamical systems, Frobenius structures model the wiring of circuits; in categorical quantum mechanics, they model interacting quantum observables.
+  Our work introduces a combinatorial interpretation of string diagram rewriting modulo Frobenius structures, in terms of double-pushout hypergraph rewriting. Furthermore, we prove this interpretation to be sound and complete. In the last part, we also see that the approach can be generalised to model rewriting modulo multiple Frobenius structures. As a proof of concept, we show how to derive from these results a termination strategy for Interacting Bialgebras, an important rewrite theory in the study of quantum circuits and signal flow graphs.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-12-03T11:46:06Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Filippo Bonchi</name>
+    </author>
+    <author>
+      <name>Fabio Gadducci</name>
+    </author>
+    <author>
+      <name>Aleks Kissinger</name>
+    </author>
+    <author>
+      <name>Pawel Sobocinski</name>
+    </author>
+    <author>
+      <name>Fabio Zanasi</name>
+    </author>
+  </entry>
+</feed>

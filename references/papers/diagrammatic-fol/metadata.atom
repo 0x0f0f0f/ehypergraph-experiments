@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2401.07055: https://export.arxiv.org/api/query?id_list=2401.07055 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2401.07055v1</id>
+    <title>Diagrammatic Algebra of First Order Logic</title>
+    <updated>2024-01-13T12:09:02Z</updated>
+    <link href="https://arxiv.org/abs/2401.07055v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.07055v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce the calculus of neo-Peircean relations, a string diagrammatic extension of the calculus of binary relations that has the same expressivity as first order logic and comes with a complete axiomatisation. The axioms are obtained by combining two well known categorical structures: cartesian and linear bicategories.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-13T12:09:02Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Filippo Bonchi</name>
+    </author>
+    <author>
+      <name>Alessandro Di Giorgio</name>
+    </author>
+    <author>
+      <name>Nathan Haydon</name>
+    </author>
+    <author>
+      <name>Pawel Sobocinski</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2606.10644: https://export.arxiv.org/api/query?id_list=2606.10644 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2606.10644v1</id>
+    <title>Answer Set Programming for Egg Extraction and More</title>
+    <updated>2026-06-09T09:49:39Z</updated>
+    <link href="https://arxiv.org/abs/2606.10644v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.10644v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Three years ago, Philip Zucker posted an attempt to use answer set programming (ASP) for term extraction from e-graphs Although the task is NP-hard and ASP offers a natural modelling of e-graph terms, the initial attempt did not yield convincing results.
+  From the aspect of practical ASP users, we first pinpoint the way to make ASP work and work well on the task of e-graph extraction. The initial results show the naïve ASP encoding is comparable on efficiency to the well-optimised ILP-based exact DAG extraction in the extraction-gym, and find several extra optimal extraction on the complex instances. This leads us to a further agenda: with the "better together of egg+Datalog", is there a better "better together" by having ASP as a more powerful Datalog? We discuss the potential benefit from each other.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-09T09:49:39Z</published>
+    <arxiv:comment>To be presented at EGRAPHS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Ziyi Yang</name>
+    </author>
+    <author>
+      <name>Ilya Sergey</name>
+    </author>
+  </entry>
+</feed>

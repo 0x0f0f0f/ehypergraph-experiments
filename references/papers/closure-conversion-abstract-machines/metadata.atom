@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2507.15843: https://export.arxiv.org/api/query?id_list=2507.15843 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2507.15843v1</id>
+    <title>Closure Conversion, Flat Environments, and the Complexity of Abstract Machines</title>
+    <updated>2025-07-21T17:52:29Z</updated>
+    <link href="https://arxiv.org/abs/2507.15843v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.15843v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Closure conversion is a program transformation at work in compilers for functional languages to turn inner functions into global ones, by building closures pairing the transformed functions with the environment of their free variables. Abstract machines rely on similar and yet different concepts of closures and environments.
+  In this paper, we study the relationship between the two approaches. We adopt a very simple λ-calculus with tuples as source language and study abstract machines for both the source language and the target of closure conversion. Moreover, we focus on the simple case of flat closures/environments, that is, with no sharing of environments. We provide three contributions.
+  Firstly, a new simple proof technique for the correctness of closure conversion, inspired by abstract machines.
+  Secondly, we show how the closure invariants of the target language allow us to design a new way of handling environments in abstract machines, not suffering the shortcomings of other styles.
+  Thirdly, we study the machines from the point of view of time complexity, adapting analyses by Accattoli and co-authors. We show that closure conversion decreases various dynamic costs while increasing the size of the initial code. Despite these changes, the overall complexity of the machines before and after closure conversion turns out to be the same.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-21T17:52:29Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Beniamino Accattoli</name>
+      <arxiv:affiliation>Inria &amp; LIX, École Polytechnique</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dan Ghica</name>
+      <arxiv:affiliation>Huawei Central Software Institute</arxiv:affiliation>
+      <arxiv:affiliation>University of Birmingham</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Giulio Guerrieri</name>
+      <arxiv:affiliation>University of Sussex</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Cláudio Belo Lourenço</name>
+      <arxiv:affiliation>Huawei Central Software Institute</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Claudio Sacerdoti Coen</name>
+      <arxiv:affiliation>Università di Bologna</arxiv:affiliation>
+    </author>
+  </entry>
+</feed>

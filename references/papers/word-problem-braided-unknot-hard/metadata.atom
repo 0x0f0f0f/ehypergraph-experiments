@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2105.04237: https://export.arxiv.org/api/query?id_list=2105.04237 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2105.04237v2</id>
+    <title>The Word Problem for Braided Monoidal Categories is Unknot-Hard</title>
+    <updated>2022-11-03T14:07:00Z</updated>
+    <link href="https://arxiv.org/abs/2105.04237v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.04237v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the word problem for braided monoidal categories is at least as hard as the unknotting problem. As a corollary, so is the word problem for Gray categories. We conjecture that the word problem for Gray categories is decidable.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-10T10:07:46Z</published>
+    <arxiv:comment>In Proceedings ACT 2021, arXiv:2211.01102</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>EPTCS 372, 2022, pp. 72-87</arxiv:journal_ref>
+    <author>
+      <name>Antonin Delpeuch</name>
+      <arxiv:affiliation>University of Oxford</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jamie Vicary</name>
+      <arxiv:affiliation>University of Cambridge</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.4204/EPTCS.372.6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4204/EPTCS.372.6" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2304.09216: https://export.arxiv.org/api/query?id_list=2304.09216 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2304.09216v1</id>
+    <title>Higher-dimensional subdiagram matching</title>
+    <updated>2023-04-18T18:09:37Z</updated>
+    <link href="https://arxiv.org/abs/2304.09216v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.09216v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Higher-dimensional rewriting is founded on a duality of rewrite systems and cell complexes, connecting computational mathematics to higher categories and homotopy theory: the two sides of a rewrite rule are two halves of the boundary of an (n+1)-cell, which are diagrams of n-cells. We study higher-dimensional diagram rewriting as a mechanism of computation, focussing on the matching problem for rewritable subdiagrams within the combinatorial framework of diagrammatic sets. We provide an algorithm for subdiagram matching in arbitrary dimensions, based on new results on layerings of diagrams, and derive upper bounds on its time complexity. We show that these superpolynomial bounds can be improved to polynomial bounds under certain acyclicity conditions, and that these conditions hold in general for diagrams up to dimension 3. We discuss the challenges that arise in dimension 4.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-18T18:09:37Z</published>
+    <arxiv:comment>Accepted for LICS 2023. 13 pages + appendix 9 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Amar Hadzihasanovic</name>
+    </author>
+    <author>
+      <name>Diana Kessler</name>
+    </author>
+  </entry>
+</feed>

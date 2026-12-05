@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2312.00990: https://export.arxiv.org/api/query?id_list=2312.00990 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2312.00990v2</id>
+    <title>Polynomial Functors: A Mathematical Theory of Interaction</title>
+    <updated>2024-08-16T18:03:30Z</updated>
+    <link href="https://arxiv.org/abs/2312.00990v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.00990v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This monograph is a study of the category of polynomial endofunctors on the category of sets and its applications to modeling interaction protocols and dynamical systems. We assume basic categorical background and build the categorical theory from the ground up, highlighting pictorical techniques and concrete examples to build intuition and provide applications.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-02T01:12:19Z</published>
+    <arxiv:comment>372 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CT"/>
+    <author>
+      <name>Nelson Niu</name>
+    </author>
+    <author>
+      <name>David I. Spivak</name>
+    </author>
+  </entry>
+</feed>

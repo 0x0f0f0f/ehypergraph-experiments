@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2406.15882: https://export.arxiv.org/api/query?id_list=2406.15882 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2406.15882v2</id>
+    <title>Equivalence Hypergraphs: DPO Rewriting for Monoidal E-Graphs</title>
+    <updated>2025-05-20T14:40:06Z</updated>
+    <link href="https://arxiv.org/abs/2406.15882v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.15882v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The technique of \emph{equality saturation}, which equips graphs with an equivalence relation, has proven effective for program optimisation. We give a categorical semantics to these structures, called \emph{e-graphs}, in terms of Cartesian categories enriched over the category of semilattices. This approach generalises to monoidal categories, which opens the door to new applications of e-graph techniques, from algebraic to monoidal theories. Finally, we present a sound and complete combinatorial representation of morphisms in such a category, based on a generalisation of hypergraphs which we call \emph{e-hypergraphs}. They have the usual advantage that many of their structural equations are absorbed into a general notion of isomorphism. This new principled approach to e-graphs enables double-pushout (DPO) rewriting for these structures, which constitutes the main contribution of this paper.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-22T16:08:30Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Aleksei Tiurin</name>
+    </author>
+    <author>
+      <name>Chris Barrett</name>
+    </author>
+    <author>
+      <name>Dan R. Ghica</name>
+    </author>
+    <author>
+      <name>Nick Hu</name>
+    </author>
+  </entry>
+</feed>

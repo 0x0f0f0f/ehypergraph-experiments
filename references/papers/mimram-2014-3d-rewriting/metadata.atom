@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1403.4094: https://export.arxiv.org/api/query?id_list=1403.4094 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1403.4094v2</id>
+    <title>Towards 3-Dimensional Rewriting Theory</title>
+    <updated>2014-04-02T20:31:31Z</updated>
+    <link href="https://arxiv.org/abs/1403.4094v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.4094v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary> String rewriting systems have proved very useful to study monoids. In good cases, they give finite presentations of monoids, allowing computations on those and their manipulation by a computer. Even better, when the presentation is confluent and terminating, they provide one with a notion of canonical representative of the elements of the presented monoid. Polygraphs are a higher-dimensional generalization of this notion of presentation, from the setting of monoids to the much more general setting of n-categories. One of the main purposes of this article is to give a progressive introduction to the notion of higher-dimensional rewriting system provided by polygraphs, and describe its links with classical rewriting theory, string and term rewriting systems in particular. After introducing the general setting, we will be interested in proving local confluence for polygraphs presenting 2-categories and introduce a framework in which a finite 3-dimensional rewriting system admits a finite number of critical pairs. </summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-17T13:50:03Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <arxiv:journal_ref>Logical Methods in Computer Science, Volume 10, Issue 2 (April 4, 2014) lmcs:750</arxiv:journal_ref>
+    <author>
+      <name>Samuel Mimram</name>
+      <arxiv:affiliation>CEA LIST</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.2168/LMCS-10(2:1)2014</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2168/LMCS-10(2:1)2014" title="doi"/>
+  </entry>
+</feed>

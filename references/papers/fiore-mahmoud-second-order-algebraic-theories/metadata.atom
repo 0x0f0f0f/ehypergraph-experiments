@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1308.5409: https://export.arxiv.org/api/query?id_list=1308.5409 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1308.5409v1</id>
+    <title>Second-Order Algebraic Theories</title>
+    <updated>2013-08-25T14:23:54Z</updated>
+    <link href="https://arxiv.org/abs/1308.5409v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1308.5409v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fiore and Hur recently introduced a conservative extension of universal algebra and equational logic from first to second order. Second-order universal algebra and second-order equational logic respectively provide a model theory and a formal deductive system for languages with variable binding and parameterised metavariables. This work completes the foundations of the subject from the viewpoint of categorical algebra. Specifically, the paper introduces the notion of second-order algebraic theory and develops its basic theory. Two categorical equivalences are established: at the syntactic level, that of second-order equational presentations and second-order algebraic theories; at the semantic level, that of second-order algebras and second-order functorial models. Our development includes a mathematical definition of syntactic translation between second-order equational presentations. This gives the first formalisation of notions such as encodings and transforms in the context of languages with variable binding.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-08-25T14:23:54Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <arxiv:journal_ref>In Lecture Notes in Computer In Proceedings of the 35th International Symposium on Mathematical Foundations of Computer Science (MFCS 2010), LNCS 6281, pp. 368-380, Springer Verlag, May 2010</arxiv:journal_ref>
+    <author>
+      <name>Marcelo Fiore</name>
+    </author>
+    <author>
+      <name>Ola Mahmoud</name>
+    </author>
+  </entry>
+</feed>

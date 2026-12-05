@@ -1,0 +1,24 @@
+# Source provenance
+
+- **arXiv ID:** 2312.00429v2 (preprint of Cambridge University Press book; v2 Sep 2025)
+- **DOI:** 10.1017/9781009498968
+- **Fetched:** 2026-06-02
+- **Readable layer:** alphaXiv full text (`alphaxiv.md`) — 1.3MB, full book (~650 pp.)
+- **Exact-math layer:** ar5iv HTML (`paper.html`) — 1.7MB, 448 math nodes (MathML alttext); LaTeXML had a fatal rendering error on v2, HTML coverage partial — use `src/` for equation verification
+- **Diagram layer:** LaTeX e-print (`src/`) — TikZ source via `\usetikzlibrary`; string diagrams appear to use a custom satex package (cells.sty + cells package); `book.tex` is root; key chapters copied
+- **Equation fidelity:** moderate — prefer LaTeX source (`src/`) over HTML (partial render); use `src/book.tex` + chapter files as backstop
+- **Files:**
+  - `alphaxiv.md` — readable full text (NOTES.md base)
+  - `paper.html` — ar5iv HTML (partial math render — use src/ for verification)
+  - `src/book.tex` — root LaTeX (entry point)
+  - `src/2rewr.tex` — Ch. 4: String Rewriting and 2-Polygraphs
+  - `src/2tietze.tex` — Ch. 5: Tietze Transformations and Completion (Knuth-Bendix)
+  - `src/2coherent.tex` — Ch. 7: Coherence by Convergence
+  - `src/2fdt.tex` — Ch. 8: Categories of Finite Derivation Type
+  - `src/3pol.tex` — Ch. 10: Three-Dimensional Polygraphs (3-polygraph critical branchings)
+  - `src/3coh.tex` — Ch. 12: Coherent Presentations of 2-Categories + Squier completion
+  - `src/trs.tex` — Ch. 13: Term Rewriting Systems and 3-Polygraphs + PROs/PROPs
+  - `src/pol.tex` — Ch. 15: Polygraphs (general n-polygraph definitions)
+  - `metadata.atom` — arXiv API metadata
+  - `arxiv-id.txt` — for re-fetching
+  - Note: Full source tarball has 39 .tex files; only key chapters copied. For full source: `curl -L "https://arxiv.org/e-print/2312.00429" | tar -xz`.

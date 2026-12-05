@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2004.03082: https://export.arxiv.org/api/query?id_list=2004.03082 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2004.03082v3</id>
+    <title>egg: Fast and Extensible Equality Saturation</title>
+    <updated>2020-11-07T20:33:53Z</updated>
+    <link href="https://arxiv.org/abs/2004.03082v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2004.03082v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An e-graph efficiently represents a congruence relation over many expressions. Although they were originally developed in the late 1970s for use in automated theorem provers, a more recent technique known as equality saturation repurposes e-graphs to implement state-of-the-art, rewrite-driven compiler optimizations and program synthesizers. However, e-graphs remain unspecialized for this newer use case. Equality saturation workloads exhibit distinct characteristics and often require ad-hoc e-graph extensions to incorporate transformations beyond purely syntactic rewrites.
+  This work contributes two techniques that make e-graphs fast and extensible, specializing them to equality saturation. A new amortized invariant restoration technique called rebuilding takes advantage of equality saturation's distinct workload, providing asymptotic speedups over current techniques in practice. A general mechanism called e-class analyses integrates domain-specific analyses into the e-graph, reducing the need for ad hoc manipulation.
+  We implemented these techniques in a new open-source library called egg. Our case studies on three previously published applications of equality saturation highlight how egg's performance and flexibility enable state-of-the-art results across diverse domains.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-04-07T02:26:12Z</published>
+    <arxiv:comment>25 pages, 15 figures, POPL 2021</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <arxiv:journal_ref>POPL 2021</arxiv:journal_ref>
+    <author>
+      <name>Max Willsey</name>
+    </author>
+    <author>
+      <name>Chandrakana Nandi</name>
+    </author>
+    <author>
+      <name>Yisu Remy Wang</name>
+    </author>
+    <author>
+      <name>Oliver Flatt</name>
+    </author>
+    <author>
+      <name>Zachary Tatlock</name>
+    </author>
+    <author>
+      <name>Pavel Panchekha</name>
+    </author>
+    <arxiv:doi>10.1145/3434304</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3434304" title="doi"/>
+  </entry>
+</feed>

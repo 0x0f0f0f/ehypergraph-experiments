@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 1703.10027: https://export.arxiv.org/api/query?id_list=1703.10027 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/1703.10027v1</id>
+    <title>The Dynamic Geometry of Interaction Machine: A Call-by-need Graph Rewriter</title>
+    <updated>2017-03-29T13:29:11Z</updated>
+    <link href="https://arxiv.org/abs/1703.10027v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1703.10027v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Girard's Geometry of Interaction (GoI), a semantics designed for linear logic proofs, has been also successfully applied to programming language semantics. One way is to use abstract machines that pass a token on a fixed graph along a path indicated by the GoI. These token-passing abstract machines are space efficient, because they handle duplicated computation by repeating the same moves of a token on the fixed graph. Although they can be adapted to obtain sound models with regard to the equational theories of various evaluation strategies for the lambda calculus, it can be at the expense of significant time costs. In this paper we show a token-passing abstract machine that can implement evaluation strategies for the lambda calculus, with certified time efficiency. Our abstract machine, called the Dynamic GoI Machine (DGoIM), rewrites the graph to avoid replicating computation, using the token to find the redexes. The flexibility of interleaving token transitions and graph rewriting allows the DGoIM to balance the trade-off of space and time costs. This paper shows that the DGoIM can implement call-by-need evaluation for the lambda calculus by using a strategy of interleaving token passing with as much graph rewriting as possible. Our quantitative analysis confirms that the DGoIM with this strategy of interleaving the two kinds of possible operations on graphs can be classified as "efficient" following Accattoli's taxonomy of abstract machines.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-03-29T13:29:11Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Koko Muroya</name>
+    </author>
+    <author>
+      <name>Dan R. Ghica</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2605.19005: https://export.arxiv.org/api/query?id_list=2605.19005 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2605.19005v2</id>
+    <title>Rewrite System Showdown: Stochastic Search vs. EqSat</title>
+    <updated>2026-05-22T01:08:52Z</updated>
+    <link href="https://arxiv.org/abs/2605.19005v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.19005v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Equality saturation has become a dominant paradigm for equational program optimization. However, it has never been rigorously compared to another approach to the same problem, even though several exist, the most notable being stochastic search. In this paper, we compare equality saturation to stochastic search over five benchmarks to answer the question: are e-graphs actually good?</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-18T18:27:33Z</published>
+    <arxiv:comment>To be presented at EGRAPHS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Qiantan Hong</name>
+    </author>
+    <author>
+      <name>Rupanshu Soi</name>
+    </author>
+    <author>
+      <name>Yihong Zhang</name>
+    </author>
+    <author>
+      <name>Alex Aiken</name>
+    </author>
+  </entry>
+</feed>

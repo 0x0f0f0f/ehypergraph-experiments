@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- arXiv API record for 2208.08719: https://export.arxiv.org/api/query?id_list=2208.08719 (retrieved 2026-12-04) -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2208.08719v3</id>
+    <title>Computads for weak $ω$-categories as an inductive type</title>
+    <updated>2024-03-20T17:29:26Z</updated>
+    <link href="https://arxiv.org/abs/2208.08719v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.08719v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We give a new description of computads for weak globular $ω$-categories by giving an explicit inductive definition of the free words. This yields a new understanding of computads, and allows a new definition of $ω$-category that avoids the technology of globular operads. Our framework permits direct proofs of important results via structural induction, and we use this to give new proofs that every $ω$-category is equivalent to a free one, and that the category of computads with generator-preserving maps is a presheaf topos, giving a direct description of the index category. We prove that our resulting definition of $ω$-category agrees with that of Batanin and Leinster and that the induced notion of cofibrant replacement for $ω$-categories coincides with that of Garner.</summary>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-18T09:11:04Z</published>
+    <arxiv:primary_category term="math.CT"/>
+    <arxiv:journal_ref>Advances in Mathematics 450 (2024), no. 109739</arxiv:journal_ref>
+    <author>
+      <name>Christopher J. Dean</name>
+    </author>
+    <author>
+      <name>Eric Finster</name>
+    </author>
+    <author>
+      <name>Ioannis Markakis</name>
+    </author>
+    <author>
+      <name>David Reutter</name>
+    </author>
+    <author>
+      <name>Jamie Vicary</name>
+    </author>
+    <arxiv:doi>10.1016/j.aim.2024.109739</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.aim.2024.109739" title="doi"/>
+  </entry>
+</feed>
